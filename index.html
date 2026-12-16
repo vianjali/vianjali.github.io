@@ -1,7 +1,12 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#22301f"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://ycvgczawvijzedcglcog.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://checkout.razorpay.com; frame-src https://checkout.razorpay.com https://api.razorpay.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<link rel="canonical" href="https://vianjali.github.io/">
+<link rel="preconnect" href="https://ycvgczawvijzedcglcog.supabase.co" crossorigin>
 <title>Vianjali — Lifestyle • Wellness • Home | Floral Candles, Home Decor & Wellness</title>
 <meta name="description" content="Vianjali floral scented candles, home decor and wellness. Rose, jasmine, lavender, tuberose and peony candles. Add to cart, COD available, order on WhatsApp 7808816874.">
-<meta property="og:title" content="Vianjali — Lifestyle • Wellness • Home"><meta property="og:description" content="Floral candles, home decor & wellness."><meta property="og:image" content="og-image.png"><meta property="og:type" content="website">
+<meta property="og:title" content="Vianjali — Lifestyle • Wellness • Home"><meta property="og:description" content="Floral candles, home decor & wellness."><meta property="og:image" content="https://vianjali.github.io/og-image.png"><meta property="og:url" content="https://vianjali.github.io/"><meta property="og:type" content="website">
 <link rel="icon" href="assets/img/logo-small.jpg">
 <style>
 *{box-sizing:border-box}:root{--sage:#6b7a5a;--deep:#22301f;--gold:#b49a5e;--gold2:#e8cf8a;--cream:#f5f1e8;--ink:#2b2b28;--green:#25d366}
@@ -94,8 +99,12 @@ footer{background:var(--deep);color:var(--cream);text-align:center;padding:44px 
  .bottomnav .ic{display:block;font-size:19px}
  .bottomnav .n{position:absolute;top:3px;right:calc(50% - 24px);background:var(--gold);color:#fff;border-radius:99px;font-size:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center}
 }
-</style><script src="https://checkout.razorpay.com/v1/checkout.js"></script><meta name="google-site-verification" content="XVhuhAzPAF2JWI1V6OW-KK2Ln7k_Y_IbYtFwBVP22Io"><script async src="https://www.googletagmanager.com/gtag/js?id=G-FJ53X3S9TJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FJ53X3S9TJ');</script></head><body>
-<header><img class="logo" src="assets/img/logo-small.jpg" alt="Vianjali logo"><div class="brand"><b>VIANJALI</b><small>LIFESTYLE • WELLNESS • HOME</small></div>
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){header{padding:8px 12px;gap:8px}.brand b{font-size:16px;letter-spacing:2px}header .logo{width:38px;height:38px}.iconbtn{padding:8px 10px;font-size:13px}section{padding:36px 16px}.hero{padding:34px 16px;gap:20px}.hero p{font-size:16px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}.cb{padding:12px}.cb h3{font-size:16px}.price{font-size:17px}.pay{flex-direction:column}.gallery{grid-template-columns:repeat(2,1fr)}.toolbar input{min-width:0}.sheet{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style><meta name="google-site-verification" content="XVhuhAzPAF2JWI1V6OW-KK2Ln7k_Y_IbYtFwBVP22Io"><script async src="https://www.googletagmanager.com/gtag/js?id=G-FJ53X3S9TJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FJ53X3S9TJ');</script></head><body>
+<header><img class="logo" src="assets/img/logo-small.jpg" alt="Vianjali logo" width="46" height="46" decoding="async"><div class="brand"><b>VIANJALI</b><small>LIFESTYLE • WELLNESS • HOME</small></div>
 <nav><a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">Instagram</a>
 <button class="iconbtn" onclick="showWishlist()" aria-label="Wishlist">♡<span class="n" id="wishCount">0</span></button>
 <button class="iconbtn" onclick="openCart()" aria-label="Cart">🛒 Cart<span class="n" id="cartCount">0</span></button></nav></header>
@@ -104,7 +113,7 @@ footer{background:var(--deep);color:var(--cream);text-align:center;padding:44px 
 <h1>A long day<br>ends <i>here.</i></h1><p>Light a candle. Breathe in calm. Vianjali floral candles — scents that feel like perfume, glow that feels like home.</p>
 <a class="cta" href="#shop">Shop the collection</a><button class="cta ghost" onclick="openCart()">View cart</button>
 <p style="font-size:14px">Rose · Jasmine · Lavender · Tuberose · Peony &nbsp;|&nbsp; COD available · Free delivery on orders over ₹999</p></div>
-<div class="arch"><video autoplay muted loop playsinline poster="assets/img/hero.jpg"><source src="assets/img/hero.mp4" type="video/mp4"></video><span class="flame"></span></div></div>
+<div class="arch"><video autoplay muted loop playsinline preload="metadata" poster="assets/img/hero.jpg" aria-label="Vianjali candle"><source src="assets/img/hero.mp4" type="video/mp4"></video><span class="flame"></span></div></div>
 <div class="marquee"><span>VIANJALI ✦ LIFESTYLE • WELLNESS • HOME ✦ FLORAL CANDLES ✦ COD AVAILABLE ✦ 7808816874 ✦ VIANJALI ✦ LIFESTYLE • WELLNESS • HOME ✦ FLORAL CANDLES ✦ COD AVAILABLE ✦ 7808816874 ✦&nbsp;</span></div>
 
 <section id="shop"><h2>The Collection</h2><p class="sub">15 products plus the Floral Trio Gift Bundle. Add to cart and check out with Cash on Delivery or UPI — your order will be confirmed on WhatsApp.</p>
@@ -115,13 +124,13 @@ footer{background:var(--deep);color:var(--cream);text-align:center;padding:44px 
 </div>
 <div class="grid" id="grid"></div></section>
 
-<section class="ritual" id="ritual"><img src="assets/img/evening.jpg" alt="Evening candle ritual"><div><h2>The Evening Ritual</h2>
+<section class="ritual" id="ritual"><img src="assets/img/evening.jpg" alt="Evening candle ritual" width="800" height="1422" loading="lazy" decoding="async"><div><h2>The Evening Ritual</h2>
 <p>After a long, tiring day, light a candle. A floral fragrance fills the room, the light softens, and home feels like home again.</p>
 <p>Every Vianjali candle has a rich fragrance and a natural flame glow — perfume-like scent, never overpowering.</p>
 <a class="cta" target="_blank" rel="noopener" href="https://www.instagram.com/vianjali_co/">Follow @vianjali_co</a></div></section>
 
 <section><h2>From Our Reels</h2><p class="sub">Real Vianjali stories — sleepless nights, guests arriving, and Christmas gifting.</p>
-<div class="gallery"><img loading="lazy" src="assets/img/reel-cover.jpg" alt="Vianjali story reel"><img loading="lazy" src="assets/img/story2-cover.jpg" alt="Sleepless night story"><img loading="lazy" src="assets/img/story3-cover.jpg" alt="Guests arriving story"><img loading="lazy" src="assets/img/gift.jpg" alt="Christmas gift bundle"></div></section>
+<div class="gallery"><img loading="lazy" decoding="async" width="800" height="1422" src="assets/img/reel-cover.jpg" alt="Vianjali story reel"><img loading="lazy" decoding="async" width="800" height="1422" src="assets/img/story2-cover.jpg" alt="Sleepless night story"><img loading="lazy" decoding="async" width="800" height="1422" src="assets/img/story3-cover.jpg" alt="Guests arriving story"><img loading="lazy" decoding="async" width="800" height="1422" src="assets/img/gift.jpg" alt="Christmas gift bundle"></div></section>
 
 <section id="faq"><h2>FAQ, Shipping & Returns</h2><p class="sub">Clear answers to all your questions.</p>
 <details><summary>How do I place an order?</summary><p>Tap "Add to Cart" on a product, then check out from your cart. After placing your order, send the order details on WhatsApp to confirm it. Phone: 7808816874, Instagram: @vianjali_co.</p></details>
@@ -130,7 +139,7 @@ footer{background:var(--deep);color:var(--cream);text-align:center;padding:44px 
 <details><summary>Return / damage?</summary><p>If your product arrives damaged, send us a photo on WhatsApp and we will arrange a replacement or refund.</p></details>
 <details><summary>Bulk / gifting orders?</summary><p>For hotels, spas, cafes and corporate gifting, send us a bulk enquiry on WhatsApp.</p></details></section>
 
-<footer><img src="assets/img/logo-small.jpg" alt="Vianjali"><div style="letter-spacing:3px;font-size:22px">VIANJALI</div>
+<footer><img src="assets/img/logo-small.jpg" alt="Vianjali" width="90" height="90" loading="lazy" decoding="async"><div style="letter-spacing:3px;font-size:22px">VIANJALI</div>
 <p style="color:#e8cf8a;letter-spacing:2px;font-size:11px">LIFESTYLE • WELLNESS • HOME</p>
 <p><a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">Instagram @vianjali_co</a> · <a href="https://wa.me/917808816874" target="_blank" rel="noopener">WhatsApp 7808816874</a></p>
 <p style="opacity:.7;font-size:13px">© Vianjali Lifestyle Co.</p></footer>
@@ -143,10 +152,10 @@ footer{background:var(--deep);color:var(--cream);text-align:center;padding:44px 
 <div class="foot" id="cartFoot"></div>
 </aside>
 
-<div class="modal" id="quickModal"><div class="sheet" id="quickSheet"></div></div>
-<div class="modal" id="checkoutModal"><div class="sheet" id="checkoutSheet"></div></div>
-<div class="modal" id="confirmModal"><div class="sheet" id="confirmSheet"></div></div>
-<div class="toast" id="toast"></div>
+<div class="modal" id="quickModal" role="dialog" aria-modal="true" aria-label="Dialog"><div class="sheet" id="quickSheet"></div></div>
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Dialog"><div class="sheet" id="checkoutSheet"></div></div>
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-label="Dialog"><div class="sheet" id="confirmSheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <nav class="bottomnav">
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⌂</span>Home</button>
@@ -177,12 +186,13 @@ const PRODUCTS=[
 {id:"trio",name:"Floral Trio Gift Bundle",cat:"Gifting",note:"Rose + Jasmine + Lavender gift set",price:1600,mrp:1997,badge:"Gift Set",type:"trio",c1:"#e8a7b8",c2:"#8f7fb8",label:"FLORAL TRIO"}
 ];
 const byId=id=>PRODUCTS.find(p=>p.id===id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+n.toLocaleString("en-IN");
 const off=p=>Math.round((1-p.price/p.mrp)*100);
 let cart={},wish=[];
 try{cart=JSON.parse(localStorage.getItem("vianjali_cart")||"{}")||{}}catch(e){cart={}}
 try{wish=JSON.parse(localStorage.getItem("vianjali_wish")||"[]")||[]}catch(e){wish=[]}
-Object.keys(cart).forEach(id=>{if(!byId(id)||!(cart[id]>0))delete cart[id]});
+Object.keys(cart).forEach(id=>{cart[id]=Math.floor(Number(cart[id]));if(!byId(id)||!(cart[id]>0))delete cart[id];else cart[id]=Math.min(99,cart[id])});
 wish=wish.filter(id=>byId(id));
 let filter="All",query="",sortBy="feat",wishOnly=false;
 const save=()=>{try{localStorage.setItem("vianjali_cart",JSON.stringify(cart));localStorage.setItem("vianjali_wish",JSON.stringify(wish))}catch(e){}};
@@ -190,85 +200,9 @@ const cartQty=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 const cartSubtotal=()=>Object.entries(cart).reduce((a,[id,q])=>a+byId(id).price*q,0);
 const cartMrp=()=>Object.entries(cart).reduce((a,[id,q])=>a+byId(id).mrp*q,0);
 
-/* ---- correct per-product SVG visuals (no mismatched photos) ---- */
-function label(x,y,w,p,fs){
- return `<rect x="${x}" y="${y}" width="${w}" height="${w*0.62}" rx="6" fill="#f8f3e6" stroke="#b49a5e"/>
- <text x="${x+w/2}" y="${y+w*0.24}" text-anchor="middle" font-family="Georgia" font-size="${fs||15}" letter-spacing="2" fill="#22301f">VIANJALI</text>
- <text x="${x+w/2}" y="${y+w*0.42}" text-anchor="middle" font-family="Georgia" font-size="${(fs||15)*0.62}" letter-spacing="1.5" fill="#8a6d2f">${p.label}</text>
- <text x="${x+w/2}" y="${y+w*0.55}" text-anchor="middle" font-family="Georgia" font-size="6.5" letter-spacing="1" fill="#999">LIFESTYLE • WELLNESS • HOME</text>`;
-}
-function flame(cx,cy,s){
- return `<ellipse cx="${cx}" cy="${cy}" rx="${9*s}" ry="${15*s}" fill="#ffb84d" opacity=".9"/>
- <ellipse cx="${cx}" cy="${cy+3*s}" rx="${4.5*s}" ry="${8*s}" fill="#fff3cf"/>
- <circle cx="${cx}" cy="${cy}" r="${20*s}" fill="#ffcf7d" opacity=".22"/>`;
-}
-function jar(p,x,y,w,h,square){
- const rx=square?8:16;
- return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${p.c1}" opacity=".92"/>
- <rect x="${x}" y="${y}" width="${w}" height="${h*0.16}" rx="${rx}" fill="${p.c2}"/>
- <rect x="${x+6}" y="${y+8}" width="${w*0.16}" height="${h-16}" rx="8" fill="#fff" opacity=".35"/>
- ${label(x+w*0.18,y+h*0.38,w*0.64,p,Math.max(11,w*0.11))}`;
-}
-function visual(p){
- const bg=`<defs><linearGradient id="g${p.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f1e2"/><stop offset="1" stop-color="${p.c1}"/></linearGradient></defs>
- <rect width="400" height="500" fill="url(#g${p.id})"/>
- <path d="M70 500 V190 a130 130 0 0 1 260 0 V500 Z" fill="#22301f" opacity=".10"/>
- <ellipse cx="200" cy="438" rx="128" ry="20" fill="#22301f" opacity=".16"/>`;
- let body="";
- if(p.type==="jar"){body=jar(p,118,190,164,238)+flame(200,168,1.15)+`<rect x="198" y="178" width="4" height="16" fill="#5a4632"/>`}
- else if(p.type==="square"){body=jar(p,112,205,176,222,true)+flame(200,183,1.1)+`<rect x="198" y="193" width="4" height="16" fill="#5a4632"/>`}
- else if(p.type==="twowick"){body=jar(p,82,215,236,212)+flame(152,192,1)+flame(248,192,1)+`<rect x="150" y="202" width="4" height="15" fill="#5a4632"/><rect x="246" y="202" width="4" height="15" fill="#5a4632"/>`}
- else if(p.type==="flower"){
-  let petals="";for(let i=0;i<8;i++){const a=i*Math.PI/4;petals+=`<ellipse cx="${200+Math.cos(a)*58}" cy="${268+Math.sin(a)*44}" rx="52" ry="34" fill="${i%2?p.c1:p.c2}" opacity=".92" transform="rotate(${i*45} ${200+Math.cos(a)*58} ${268+Math.sin(a)*44})"/>`}
-  body=petals+`<circle cx="200" cy="268" r="58" fill="${p.c1}"/><circle cx="200" cy="268" r="38" fill="#f6d7df"/>`+flame(200,252,1)+`<rect x="198" y="262" width="4" height="14" fill="#5a4632"/>`+label(140,368,120,p,14);
- }
- else if(p.type==="vase"){
-  let stems="";[-52,-26,0,26,52].forEach((dx,i)=>{stems+=`<path d="M200 300 Q ${200+dx*0.5} 210 ${200+dx} ${128+Math.abs(dx)*0.5}" stroke="#a98f5f" stroke-width="4" fill="none"/><ellipse cx="${200+dx}" cy="${112+Math.abs(dx)*0.5}" rx="13" ry="42" fill="#e4d3ac" transform="rotate(${dx*0.35} ${200+dx} ${112+Math.abs(dx)*0.5})"/>`});
-  body=stems+`<path d="M158 292 h84 l14 92 a20 20 0 0 1 -20 24 h-72 a20 20 0 0 1 -20 -24 Z" fill="${p.c1}" stroke="${p.c2}"/>`+label(158,330,84,p,11);
- }
- else if(p.type==="diya"){
-  body=`<path d="M92 330 q108 92 216 0 l-18 44 q-90 44 -180 0 Z" fill="${p.c1}" stroke="${p.c2}" stroke-width="3"/>
-  <ellipse cx="200" cy="330" rx="108" ry="20" fill="${p.c2}"/><ellipse cx="200" cy="326" rx="88" ry="14" fill="#7a5510"/>`
-  +flame(200,292,1.5)+`<rect x="170" y="404" width="60" height="14" rx="6" fill="${p.c2}"/>`+label(146,432,108,p,12);
- }
- else if(p.type==="throw"){
-  body=`<rect x="88" y="180" width="224" height="220" rx="18" fill="${p.c1}" stroke="${p.c2}"/>
-  <path d="M88 240 h224 M88 300 h224 M88 360 h224" stroke="${p.c2}" stroke-width="5" opacity=".55"/>
-  <path d="M110 400 v34 M145 400 v34 M180 400 v34 M215 400 v34 M250 400 v34 M285 400 v34" stroke="${p.c2}" stroke-width="5" stroke-linecap="round"/>`
-  +label(140,252,120,p,13);
- }
- else if(p.type==="diffuser"){
-  let reeds="";[-56,-34,-12,12,34,56].forEach(dx=>{reeds+=`<path d="M200 268 L ${200+dx} 118" stroke="#8a6d2f" stroke-width="5" stroke-linecap="round"/>`});
-  body=reeds+`<rect x="172" y="252" width="56" height="34" rx="8" fill="#5a4632"/><rect x="128" y="284" width="144" height="148" rx="18" fill="${p.c1}" opacity=".94"/><rect x="140" y="296" width="22" height="124" rx="10" fill="#fff" opacity=".35"/>`+label(152,322,96,p,11);
- }
- else if(p.type==="bottle"||p.type==="serum"){
-  body=`<rect x="186" y="128" width="28" height="52" rx="10" fill="#22301f"/><rect x="196" y="176" width="8" height="58" fill="#8a6d2f"/>
-  <rect x="138" y="228" width="124" height="204" rx="22" fill="${p.c1}" opacity=".95"/><rect x="152" y="244" width="20" height="170" rx="10" fill="#fff" opacity=".35"/>`
-  +label(156,292,88,p,11);
- }
- else if(p.type==="salts"){
-  body=`<rect x="112" y="196" width="176" height="34" rx="12" fill="#8a6d2f"/><rect x="104" y="228" width="192" height="204" rx="20" fill="#fdf8ee" opacity=".96"/>
-  <path d="M104 300 q48 -26 96 0 q48 26 96 0 v112 a20 20 0 0 1 -20 20 H124 a20 20 0 0 1 -20 -20 Z" fill="${p.c1}"/>
-  <circle cx="152" cy="348" r="13" fill="${p.c2}"/><circle cx="238" cy="378" r="16" fill="${p.c2}" opacity=".8"/><circle cx="196" cy="332" r="10" fill="#c96f8a"/>`
-  +label(146,238,108,p,12);
- }
- else if(p.type==="tea"){
-  body=`<path d="M118 210 h164 l14 222 H104 Z" fill="${p.c1}"/><rect x="110" y="182" width="180" height="36" rx="10" fill="${p.c2}"/>
-  <path d="M150 330 q24 -34 50 -8 q-26 30 -50 8 M206 356 q24 -34 50 -8 q-26 30 -50 8" fill="#5f7d52" opacity=".8"/>`
-  +label(142,240,116,p,13);
- }
- else if(p.type==="trio"){
-  const a={...p,c1:"#e8a7b8",c2:"#c96f8a",label:"ROSE"},b={...p,c1:"#f6efdd",c2:"#d9c58f",label:"JASMINE"},c={...p,c1:"#c9bde0",c2:"#8f7fb8",label:"LAVENDER"};
-  body=`<rect x="58" y="392" width="284" height="44" rx="10" fill="#22301f"/><text x="200" y="420" text-anchor="middle" font-family="Georgia" font-size="15" letter-spacing="3" fill="#e8cf8a">VIANJALI · FLORAL TRIO</text>`
-  +jar(a,66,238,86,154)+jar(b,157,208,86,184)+jar(c,248,238,86,154)
-  +flame(109,218,.75)+flame(200,188,.8)+flame(291,218,.75);
- }
- return `<svg viewBox="0 0 400 500" role="img" aria-label="${p.name}">${bg}${body}</svg>`;
-}
-
 /* ---- realistic product photos with VIANJALI logo branding ---- */
 function visual(p){
- return `<img class="pimg" src="assets/img/products/${p.id}.jpg" alt="${p.name} \u2014 VIANJALI" loading="lazy">`;
+ return `<img class="pimg" src="assets/img/products/${p.id}.jpg" alt="${p.name} \u2014 VIANJALI" width="800" height="800" loading="lazy" decoding="async">`;
 }
 
 /* ---- shop grid ---- */
@@ -322,8 +256,8 @@ function showWishlist(){wishOnly=true;filter="All";document.querySelectorAll("#f
 function waProduct(id){const p=byId(id);window.open(`https://wa.me/${WA}?text=${encodeURIComponent("Hi Vianjali, I want to order "+p.name+" ("+inr(p.price)+")")}`,"_blank")}
 
 /* ---- cart ---- */
-function addToCart(id){cart[id]=(cart[id]||0)+1;save();updateCounts();toast(byId(id).name+" added to your cart 🛒");renderCart()}
-function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=q;save();updateCounts();renderCart()}
+function addToCart(id){cart[id]=Math.min(99,(cart[id]||0)+1);save();updateCounts();toast(byId(id).name+" added to your cart 🛒");renderCart()}
+function setQty(id,q){q=Math.floor(Number(q));if(!(q>0))delete cart[id];else cart[id]=Math.min(99,q);save();updateCounts();renderCart()}
 function openCart(){renderCart();document.getElementById("cartDrawer").classList.add("open");document.getElementById("overlay").classList.add("open")}
 function closeAll(){
  document.getElementById("cartDrawer").classList.remove("open");
@@ -394,17 +328,17 @@ function openCheckout(){
  <button class="x" style="position:absolute;top:12px;right:16px" onclick="closeAll()" aria-label="Close">×</button>
  <h3>Checkout</h3><p style="color:#666;margin:4px 0 8px">${cartQty()} item · Total <b>${inr(t.grand)}</b> (delivery ${t.del===0?"FREE":inr(t.del)}, you save ${inr(t.save)})</p>
  <form id="coForm" novalidate>
-  <div class="field"><label>FULL NAME *</label><input id="coName" autocomplete="name" placeholder="Your full name"></div>
-  <div class="field"><label>PHONE (WHATSAPP) *</label><input id="coPhone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"></div>
-  <div class="field"><label>ADDRESS *</label><textarea id="coAddr" rows="2" autocomplete="street-address" placeholder="House no., street, area, city, state"></textarea></div>
-  <div class="field"><label>PIN CODE *</label><input id="coPin" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit PIN code"></div>
+  <div class="field"><label for="coName">FULL NAME *</label><input id="coName" autocomplete="name" placeholder="Your full name"></div>
+  <div class="field"><label for="coPhone">PHONE (WHATSAPP) *</label><input id="coPhone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"></div>
+  <div class="field"><label for="coAddr">ADDRESS *</label><textarea id="coAddr" rows="2" autocomplete="street-address" placeholder="House no., street, area, city, state"></textarea></div>
+  <div class="field"><label for="coPin">PIN CODE *</label><input id="coPin" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit PIN code"></div>
   <div class="field"><label>PAYMENT</label><div class="pay">
    <label><input type="radio" name="pay" value="COD" checked onchange="payNote()"> 💵 Cash on Delivery</label>
    <label><input type="radio" name="pay" value="Razorpay" onchange="payNote()"> 💳 Online — UPI / Card / Netbanking</label>
    <label><input type="radio" name="pay" value="UPI-QR" onchange="payNote()"> 📱 UPI QR</label>
   </div><div class="note" id="upiNote" style="display:none"></div></div>
-  <div class="field"><label>GIFT MESSAGE (OPTIONAL)</label><input id="coGift" placeholder="Write a gift message (optional)"></div>
-  <div class="err" id="coErr"></div>
+  <div class="field"><label for="coGift">GIFT MESSAGE (OPTIONAL)</label><input id="coGift" placeholder="Write a gift message (optional)"></div>
+  <div class="err" id="coErr" role="alert"></div>
   <button class="bigbtn" type="submit">Place order · ${inr(t.grand)}</button>
  </form>`;
  document.getElementById("checkoutModal").classList.add("open");
@@ -428,9 +362,12 @@ function payNote(){
    :"UPI QR payment is coming soon — UPI details will be shared on WhatsApp. Please place your order and send it to us on WhatsApp.";}
  else n.style.display="none";
 }
-function razorpayPay(amount,oid,name,phone){
+function loadRazorpay(){return new Promise(res=>{if(typeof Razorpay!=="undefined")return res(true);
+ const sc=document.createElement("script");sc.src="https://checkout.razorpay.com/v1/checkout.js";sc.async=true;
+ sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.appendChild(sc);});}
+async function razorpayPay(amount,oid,name,phone){
+ if(!RAZORPAY_KEY_ID.startsWith("rzp_")||!(await loadRazorpay()))return null;
  return new Promise(resolve=>{
-  if(!RAZORPAY_KEY_ID.startsWith("rzp_")||typeof Razorpay==="undefined")return resolve(null);
   const rz=new Razorpay({key:RAZORPAY_KEY_ID,amount:Math.round(amount*100),currency:"INR",
    name:"Vianjali Lifestyle Co.",description:"Order "+oid,theme:{color:"#243324"},
    prefill:{name,contact:phone},
@@ -474,21 +411,23 @@ async function placeOrder(e){
  const payload={order_code:oid,customer_name:name,phone,address:addr,pincode:pin,items,subtotal:t.sub,delivery:t.del,total:t.grand,payment_method:payLabel,payment_status:payStatus,payment_id:payId,gift_message:gift||null};
  const saved=await saveOrder(payload);
  try{localStorage.setItem("vianjali_last_order",JSON.stringify({oid,total:t.grand,pay,name,phone,pin,at:new Date().toISOString()}))}catch(ex){}
- cart={};save();updateCounts();renderCart();
+ window.__lastOrderMsg=msg;cart={};save();updateCounts();renderCart();
  document.getElementById("checkoutModal").classList.remove("open");
  document.getElementById("confirmSheet").innerHTML=`
  <div style="text-align:center;padding:10px 0">
-  <div style="font-size:52px">🕯</div><h3 style="margin:6px 0">Order received, ${name.split(" ")[0]}!</h3>
+  <div style="font-size:52px">🕯</div><h3 style="margin:6px 0">Order received, ${esc(name.split(" ")[0])}!</h3>
   <p style="color:#666;line-height:1.7">Order ID: <b>${oid}</b><br>Total: <b>${inr(t.grand)}</b> · Payment: <b>${payLabel}</b><br>
   ${payStatus==="paid"?"Payment received ✓":pay==="UPI-QR"?"UPI details will be shared on WhatsApp.":"Please pay in cash on delivery."}<br>
   ${saved?"Your order has been saved in our system.":""} Please also send the details on WhatsApp for a quicker confirmation.</p>
-  <button class="bigbtn green" onclick="window.open('https://wa.me/${WA}?text=${encodeURIComponent(msg)}','_blank')">Send order on WhatsApp</button>
+  <button class="bigbtn green" onclick="sendLastOrderWA()">Send order on WhatsApp</button>
   <button class="bigbtn gold" onclick="closeAll()">Continue shopping</button>
  </div>`;
  document.getElementById("confirmModal").classList.add("open");
 }
+function sendLastOrderWA(){window.open(`https://wa.me/${WA}?text=${encodeURIComponent(window.__lastOrderMsg||"")}`,"_blank","noopener")}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 render();renderCart();
+if(matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData)){const v=document.querySelector(".arch video");if(v){v.removeAttribute("autoplay");v.pause();}}
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.05});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script></body></html>

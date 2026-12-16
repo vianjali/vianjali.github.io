@@ -1,4 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#243324">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://ycvgczawvijzedcglcog.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>Vianjali Orders — Admin Panel</title><link rel="icon" href="assets/img/logo-small.jpg">
 <style>
 :root{--deep:#243324;--sage:#6b7a5a;--gold:#c9a86a;--cream:#f5f1e8;--line:#e2d9c8}
@@ -28,26 +32,29 @@ label.f{display:block;font-size:12px;letter-spacing:1px;color:#777;margin:10px 0
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.frow input,.frow select{width:100%}
 small{color:#666}a{color:var(--deep)}.warn{background:#fff3cd;border:1px solid #e6c96a}
 .err{color:#b00}.ok{color:#2e7d32}.muted{color:#777;font-size:13px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:560px){header{padding:10px 12px}header h1{font-size:16px}.frow{grid-template-columns:1fr}table{font-size:13px}th,td{padding:7px 4px}.card{padding:12px}main{padding:0 8px 50px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header><img src="assets/img/logo-small.jpg" alt="Vianjali"><div><h1>VIANJALI ORDERS</h1><small>LIFESTYLE • WELLNESS • HOME</small></div>
+<header><img src="assets/img/logo-small.jpg" alt="Vianjali" width="46" height="46" decoding="async"><div><h1>VIANJALI ORDERS</h1><small>LIFESTYLE • WELLNESS • HOME</small></div>
 <div class="sp"></div><span id="who" class="muted" style="color:#c9a86a"></span>
 <button class="gold" id="refreshBtn" style="display:none" onclick="load()">↻ Refresh</button>
 <button class="ghost" id="logoutBtn" style="display:none" onclick="logout()">Logout</button></header>
 <main>
 <div class="card" id="loginCard" style="max-width:440px;margin:40px auto"><h2>Admin Login</h2>
 <p><small>For the Vianjali admin only — vianjali.co@gmail.com. Orders cannot be viewed without signing in.</small></p>
-<input id="email" type="email" value="vianjali.co@gmail.com" style="width:100%;margin:6px 0">
-<input id="pass" type="password" placeholder="Password" style="width:100%;margin:6px 0" onkeydown="if(event.key==='Enter')login()">
-<button onclick="login()" style="width:100%">Sign in</button><p id="err" class="err"></p></div>
+<label class="f" for="email">EMAIL</label><input id="email" type="email" autocomplete="username" value="vianjali.co@gmail.com" style="width:100%;margin:6px 0">
+<label class="f" for="pass">PASSWORD</label><input id="pass" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;margin:6px 0" onkeydown="if(event.key==='Enter')login()">
+<button onclick="login()" style="width:100%">Sign in</button><p id="err" class="err" role="alert"></p></div>
 
 <div id="panel" style="display:none">
 <div class="card warn" id="sqlWarn" style="display:none"><b>One database update is still pending.</b>
 <span id="sqlWarnText">Run orders-upgrade.sql in the Supabase SQL Editor to enable order saving, payment, courier and tracking fields, and the new order statuses.</span></div>
 <div class="stats" id="stats"></div>
 <div class="card toolbar">
-<input type="search" id="q" placeholder="Search by name, phone, order ID or PIN code…" oninput="render()">
-<select id="filter" onchange="render()"><option value="">All statuses</option></select>
-<select id="payFilter" onchange="render()"><option value="">All payments</option><option value="paid">Paid</option><option value="unpaid">Unpaid / COD pending</option></select>
+<input type="search" id="q" aria-label="Search orders" placeholder="Search by name, phone, order ID or PIN code…" oninput="render()">
+<select id="filter" aria-label="Filter by status" onchange="render()"><option value="">All statuses</option></select>
+<select id="payFilter" aria-label="Filter by payment" onchange="render()"><option value="">All payments</option><option value="paid">Paid</option><option value="unpaid">Unpaid / COD pending</option></select>
 </div>
 <div id="list"></div>
 <div id="detail"></div>
@@ -63,17 +70,22 @@ const stageLabel=s=>s==="cancelled"?"Cancelled":(STAGES.find(x=>x[0]===s)||[s,s]
 const isPaid=o=>(o.payment_status||"unpaid")==="paid";
 const costOf=o=>(o.items||[]).reduce((s,i)=>s+Math.round(i.price*0.6)*i.qty,0);
 async function login(){
+ const btn=document.querySelector("#loginCard button");btn.disabled=true;document.getElementById("err").textContent="";
+ try{
  const r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},
  body:JSON.stringify({email:document.getElementById("email").value.trim(),password:document.getElementById("pass").value})});
  const d=await r.json().catch(()=>({}));
  if(!r.ok){document.getElementById("err").textContent=d.error_description||d.msg||"Sign-in failed — please check your email and password.";return}
  token=d.access_token;sessionStorage.setItem("vj_token",token);show();load();
+ }catch(e){document.getElementById("err").textContent="Network error — please check your connection and try again."}
+ finally{btn.disabled=false}
 }
 function logout(){token="";sessionStorage.removeItem("vj_token");location.reload()}
 function show(){loginCard.style.display="none";panel.style.display="block";refreshBtn.style.display="";logoutBtn.style.display="";who.textContent="vianjali.co@gmail.com";
  filter.innerHTML='<option value="">All statuses</option>'+STAGES.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("")+'<option value="cancelled">Cancelled</option>';}
 async function load(){
  const r=await fetch(SB+"/rest/v1/vianjali_orders?select=*&order=created_at.desc",{headers:{apikey:KEY,Authorization:"Bearer "+token}});
+ if(r.status===401){token="";sessionStorage.removeItem("vj_token");location.reload();return}
  if(!r.ok){list.innerHTML="<div class='card err'>Orders could not be loaded ("+r.status+"). If access was denied, run orders-upgrade.sql to grant the required permissions.</div>";sqlWarn.style.display="block";return}
  orders=await r.json();
  upgraded=orders.length===0||("payment_status" in orders[0]);
@@ -108,7 +120,7 @@ function render(){
   <td>${(o.items||[]).map(i=>esc(i.name)+" × "+i.qty).join("<br>")}</td>
   <td><b>${inr(o.total)}</b><br><small>${esc(o.payment_method)}</small></td>
   <td><span class="badge ${isPaid(o)?"paid":"unpaid"}">${isPaid(o)?"Paid":"Unpaid"}</span></td>
-  <td><span class="badge ${o.status}">${stageLabel(o.status)}</span></td>
+  <td><span class="badge ${esc(o.status)}">${stageLabel(o.status)}</span></td>
   <td><small>${new Date(o.created_at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></td></tr>`).join("")
  +"</table>"+(rows.length?"":"<p class='muted'>No orders found.</p>")+"</div>";
 }
@@ -117,10 +129,10 @@ function openDetail(id,keep){
  const idx=STAGES.findIndex(s=>s[0]===o.status);
  const mrpTotal=(o.items||[]).reduce((s,i)=>s+(i.mrp||i.price)*i.qty,0);
  const cost=costOf(o),profit=Number(o.subtotal)-cost;
- const wa="https://wa.me/91"+o.phone+"?text="+encodeURIComponent("Hi "+o.customer_name+", Vianjali order "+o.order_code+" ("+stageLabel(o.status)+") status update.");
+ const wa="https://wa.me/91"+String(o.phone||"").replace(/\D/g,"").slice(-10)+"?text="+encodeURIComponent("Hi "+o.customer_name+", Vianjali order "+o.order_code+" ("+stageLabel(o.status)+") status update.");
  const map="https://www.google.com/maps/search/"+encodeURIComponent(o.address+" "+o.pincode);
  detail.innerHTML=`<div class="card" id="detailCard">
- <h2 style="margin:4px 0">${esc(o.order_code)} <span class="badge ${o.status}">${stageLabel(o.status)}</span>
+ <h2 style="margin:4px 0">${esc(o.order_code)} <span class="badge ${esc(o.status)}">${stageLabel(o.status)}</span>
  <span class="badge ${isPaid(o)?"paid":"unpaid"}">${isPaid(o)?"Paid":"Unpaid"}</span></h2>
  <small>Order time: ${new Date(o.created_at).toLocaleString("en-IN")}</small>
  <div class="pipe">${STAGES.map((s,i)=>`<span class="${o.status==="cancelled"?"":i<idx?"done":i===idx?"on":""}">${s[1]}</span>`).join("")}</div>
@@ -129,9 +141,9 @@ function openDetail(id,keep){
   <b>Name:</b> ${esc(o.customer_name)}<br><b>Phone:</b> ${esc(o.phone)}<br>
   <b>Address:</b> ${esc(o.address)}<br><b>Pincode:</b> ${esc(o.pincode)}
   ${o.gift_message?`<br><b>Gift message:</b> ${esc(o.gift_message)}`:""}</div>
-  <p><a href="tel:+91${esc(o.phone)}"><button>📞 Call</button></a>
-  <a href="${wa}" target="_blank"><button class="green">WhatsApp</button></a>
-  <a href="${map}" target="_blank"><button class="gold">📍 Location / Map</button></a></p>
+  <p><a href="tel:+91${esc(String(o.phone||"").replace(/\D/g,"").slice(-10))}"><button>📞 Call</button></a>
+  <a href="${wa}" target="_blank" rel="noopener"><button class="green">WhatsApp</button></a>
+  <a href="${map}" target="_blank" rel="noopener"><button class="gold">📍 Location / Map</button></a></p>
   <h3>Items</h3><table><tr><th>Product</th><th>Qty</th><th>Selling</th><th>MRP</th><th>Cost*</th></tr>
   ${(o.items||[]).map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${inr(i.price*i.qty)}</td><td>${inr((i.mrp||i.price)*i.qty)}</td><td>${inr(Math.round(i.price*0.6)*i.qty)}</td></tr>`).join("")}</table>
   <div class="kv"><b>MRP total:</b> ${inr(mrpTotal)} · <b>Subtotal:</b> ${inr(o.subtotal)}<br>
