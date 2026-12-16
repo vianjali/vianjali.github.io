@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Vianjali sitemap.xml — placed in ~/workspace/vianjali-github-pages/
+     (copied from the SEO pack in ~/workspace/vianjali-seo/).
+     IMPORTANT: the static GitHub Pages build is a SINGLE-PAGE site
+     (index.html only — category filters and product cards are sections of
+     that one page). There are NO separate /candles/, /home-decor/,
+     /wellness/ or /products/<slug>/ pages, so this sitemap lists ONLY the
+     home URL. Listing product URLs that don't exist would produce 404s in
+     Search Console. If separate product/category pages are ever built, use
+     the 19-URL version kept in ~/workspace/vianjali-seo/sitemap.xml.
+     STATUS (2026-12-10): PLACEHOLDER base URL — no live URL verified yet.
+     The repo "vianjali" does not exist yet. Replace the base URL with the
+     real live URL before submitting to Search Console. Do NOT submit until
+     the live URL is verified. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://vivekkumardev31-design.github.io/vianjali/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

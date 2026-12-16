@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vivekkumardev31-design.github.io/vianjali/sitemap.xml

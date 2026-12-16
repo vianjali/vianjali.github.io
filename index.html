@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vianjali — Lifestyle • Wellness • Home | Floral Candles, Home Decor &amp; Wellness</title>
+<meta name="description" content="Vianjali — Lifestyle • Wellness • Home. Handcrafted floral scented candles, home decor and wellness essentials. Rose, jasmine, lavender, tuberose & peony candles. Cash on Delivery available across India. DM @vianjali_co to order.">
+<meta name="keywords" content="Vianjali, floral candles, scented candles, rose candle, jasmine candle, lavender candle, tuberose candle, peony candle, home decor, wellness, reed diffuser, brass diya, linen throw, bath salts, herbal tea, face serum, COD, buy candles India">
+<meta name="author" content="Vianjali Lifestyle Co.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vivekkumardev31-design.github.io/vianjali/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vianjali — Lifestyle • Wellness • Home">
+<meta property="og:description" content="Floral scented candles, home decor & wellness. Cash on Delivery available. DM @vianjali_co to order.">
+<meta property="og:url" content="https://vivekkumardev31-design.github.io/vianjali/">
+<meta property="og:image" content="https://vivekkumardev31-design.github.io/vianjali/assets/logo.png">
+<meta property="og:site_name" content="Vianjali">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vianjali — Lifestyle • Wellness • Home">
+<meta name="twitter:description" content="Floral scented candles, home decor & wellness. Cash on Delivery available.">
+<meta name="twitter:image" content="https://vivekkumardev31-design.github.io/vianjali/assets/logo.png">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<style>
+:root{
+  --sage:#7a8b6f; --sage-dark:#55684c; --sage-light:#eef1e8;
+  --gold:#c9a227; --gold-dark:#a8842a; --cream:#faf6ef; --ink:#2b2b26; --muted:#6b6f66;
+  --card:#fffdf8; --line:#e5ddcb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{color:var(--sage-dark)}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.97);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}
+.brand-name{font-size:26px;letter-spacing:.35em;font-weight:700}
+.brand-tag{font-size:10px;letter-spacing:.28em;color:var(--gold-dark);text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-family:Arial,Helvetica,sans-serif;font-size:14px}
+nav a{text-decoration:none;color:var(--ink)}
+.cart-btn{background:var(--sage-dark);color:#fff;border:none;padding:9px 16px;border-radius:24px;cursor:pointer;font-size:14px}
+.cart-btn:hover{background:var(--sage)}
+.hero{max-width:1100px;margin:0 auto;padding:56px 18px 40px;text-align:center}
+.hero img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.hero h1{font-size:44px;letter-spacing:.22em;margin:18px 0 4px}
+.hero .tag{letter-spacing:.3em;color:var(--gold-dark);font-size:13px;text-transform:uppercase}
+.hero p{max-width:640px;margin:16px auto;color:var(--muted);font-family:Arial,Helvetica,sans-serif}
+.hero .cta{display:inline-block;margin-top:10px;background:var(--gold);color:#fff;text-decoration:none;padding:12px 28px;border-radius:28px;font-family:Arial,Helvetica,sans-serif}
+.hero .cta:hover{background:var(--gold-dark)}
+.badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+.badges span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px}
+section{max-width:1100px;margin:0 auto;padding:20px 18px 50px}
+section h2{font-size:28px;letter-spacing:.08em;text-align:center;margin-bottom:6px}
+section .sub{text-align:center;color:var(--muted);font-family:Arial,Helvetica,sans-serif;font-size:14px;margin-bottom:24px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:26px;font-family:Arial,Helvetica,sans-serif}
+.filters button{border:1px solid var(--sage);background:#fff;color:var(--sage-dark);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:13px}
+.filters button.active{background:var(--sage-dark);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.10)}
+.visual{height:170px;position:relative;display:flex;align-items:flex-end;justify-content:center;
+  background:linear-gradient(180deg,#f3efe2 0%,#e9e4cf 70%,#ddd5b8 100%);overflow:hidden}
+.candle{position:relative;width:74px;height:96px;border-radius:8px 8px 6px 6px;
+  background:linear-gradient(180deg,#fdfbf4,#efe7d2 60%,#e2d8bd);border:1px solid #d8cdb2;margin-bottom:0}
+.candle::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:rgba(0,0,0,.05);border-radius:0 0 6px 6px}
+.wick{position:absolute;left:50%;top:-9px;width:2px;height:10px;background:#3a2f22;transform:translateX(-50%)}
+.flame{position:absolute;left:50%;top:-34px;width:16px;height:26px;transform:translateX(-50%);
+  background:radial-gradient(circle at 50% 78%,#fff7c0 0%,#ffd34d 42%,#ff9d2e 72%,rgba(255,120,20,0) 100%);
+  border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:.92;transition:opacity .25s}
+/* Flame-point glow: light comes ONLY from the flame point, soft and natural,
+   fading out a short distance. No ring, no big bulb halo, no whole-candle glow. */
+.flame-glow{position:absolute;left:50%;top:-34px;width:110px;height:110px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,196,80,.55) 0%,rgba(255,180,70,.22) 38%,rgba(255,180,70,0) 68%);
+  pointer-events:none;opacity:.55;transition:opacity .25s}
+.card:hover .flame-glow{opacity:.95}
+.card:hover .flame{opacity:1}
+.card-body{padding:16px;display:flex;flex-direction:column;flex:1;font-family:Arial,Helvetica,sans-serif}
+.card-body h3{font-family:Georgia,serif;font-size:17px;margin-bottom:4px}
+.scent{font-size:13px;color:var(--muted);margin-bottom:4px}
+.detail{font-size:13px;color:var(--muted);margin-bottom:10px}
+.tag-pill{display:inline-block;font-size:11px;background:var(--sage-light);color:var(--sage-dark);border-radius:12px;padding:2px 9px;margin-bottom:10px;width:fit-content}
+.price-row{margin-top:auto;display:flex;align-items:baseline;gap:8px}
+.price{font-size:20px;font-weight:700;color:var(--sage-dark)}
+.mrp{font-size:13px;color:#9a9a92;text-decoration:line-through}
+.save{font-size:12px;color:var(--gold-dark);font-weight:700}
+.stock{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.add-btn{background:var(--sage-dark);color:#fff;border:none;padding:10px;border-radius:8px;cursor:pointer;font-size:14px}
+.add-btn:hover{background:var(--sage)}
+.note-static{background:#fff8e1;border:1px solid #f0d98c;border-radius:10px;padding:14px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:0 auto 30px;max-width:1100px}
+.note-static strong{color:#7a5c00}
+footer{background:#2e3b2a;color:#e8e6da;padding:36px 18px;text-align:center;font-family:Arial,Helvetica,sans-serif}
+footer img{width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+footer h3{letter-spacing:.3em;margin:10px 0 2px;font-family:Georgia,serif}
+footer .tag{letter-spacing:.28em;font-size:11px;color:var(--gold);text-transform:uppercase}
+footer p{font-size:14px;color:#cfd2c4;margin-top:10px}
+footer a{color:#e8c96a}
+/* Cart drawer + checkout */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:90}
+.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:#fffdf8;z-index:100;transform:translateX(105%);transition:transform .25s;overflow-y:auto;padding:22px;font-family:Arial,Helvetica,sans-serif;box-shadow:-6px 0 24px rgba(0,0,0,.2)}
+.drawer.open{transform:none}
+.drawer h2{font-size:22px;margin-bottom:4px}
+.drawer .close{float:right;background:none;border:none;font-size:22px;cursor:pointer}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty button{border:1px solid var(--line);background:#fff;width:26px;height:26px;border-radius:6px;cursor:pointer}
+.cart-total{font-size:18px;font-weight:700;margin:14px 0}
+.checkout-form label{display:block;font-size:13px;margin:10px 0 3px}
+.checkout-form input,.checkout-form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:Arial,Helvetica,sans-serif}
+.checkout-form button{width:100%;margin-top:16px;background:var(--gold);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;cursor:pointer}
+.order-success{background:#eef6e9;border:1px solid #bcd8ae;border-radius:10px;padding:14px;margin-top:14px;font-size:14px}
+@media(max-width:640px){.hero h1{font-size:32px}.brand-name{font-size:20px}nav a{display:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Floral Scented Candles",
+      "description": "A blooming rose you can light. Strong, perfume-like rose fragrance fills the room within minutes, and the petals glow warm pink as the wax melts — made for dressing tables, bath rituals and gifting. Approx. 18–22 hrs burn, soy-blend wax.",
+      "name": "Rose-Shaped Scented Candle",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "450",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/rose-shaped-candle/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/rose-shaped-candle/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Floral Scented Candles",
+      "description": "Fresh mogra at dusk, bottled in glass. A bright floral perfume with a clean, powerful throw and a tall steady flame. Approx. 35–40 hrs burn, soy-blend wax, reusable glass jar.",
+      "name": "Jasmine Mogra Jar Candle",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "550",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/jasmine-mogra-jar-candle/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/jasmine-mogra-jar-candle/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Floral Scented Candles",
+      "description": "A soft purple frosted jar with a gold band and wooden lid. Calming lavender with a powdery perfume finish — strong enough for the bedroom, gentle enough for sleep. Approx. 38–42 hrs burn, soy-blend wax.",
+      "name": "Lavender Frosted Jar Candle",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "600",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/lavender-frosted-jar-candle/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/lavender-frosted-jar-candle/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Floral Scented Candles",
+      "description": "Our strongest glow. Two flames, a large frosted jar and an intoxicating tuberose perfume that carries across a living room. Approx. 55–65 hrs burn, two cotton wicks, extra-strong fragrance throw.",
+      "name": "Tuberose & Jasmine Two-Wick Candle",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "1100",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/tuberose-jasmine-two-wick-candle/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/tuberose-jasmine-two-wick-candle/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Floral Scented Candles",
+      "description": "A sculpted peony bloom sitting on creamy wax in a clear glass bowl. Sweet, romantic peony perfume with a soft pink glow as the flower slowly melts. Approx. 30–35 hrs burn.",
+      "name": "Pink Peony Flower Jar Candle",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "700",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/peony-flower-jar-candle/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/peony-flower-jar-candle/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Scented Candles",
+      "description": "Warm amber glass, a wooden lid and a deep sandalwood perfume. The flame glows through the amber jar like evening light. Approx. 38–42 hrs burn, amber glass jar, strong warm throw.",
+      "name": "Sandalwood & Amber Glass Candle",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "650",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/sandalwood-amber-candle/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/sandalwood-amber-candle/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Scented Candles",
+      "description": "A fresh green square jar for kitchens, work desks and morning corners. Crisp eucalyptus-lemongrass perfume that cuts through stale air fast. Approx. 28–32 hrs burn.",
+      "name": "Eucalyptus & Lemongrass Square Jar Candle",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "500",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/eucalyptus-lemongrass-candle/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/eucalyptus-lemongrass-candle/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Home Decor",
+      "description": "A matte ivory ceramic vase with feathery dried pampas — the soft, neutral centrepiece every shelf and console table wants. Vase 20 cm, 3 pampas stems included.",
+      "name": "Ceramic Vase with Pampas Stems",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "900",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/ceramic-vase-pampas/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/ceramic-vase-pampas/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Home Decor",
+      "description": "A traditional solid-brass diya with an ornate arch, made for daily aarti and festive corners. Heavy, polished and built to be handed down. Solid brass, 14 cm tall.",
+      "name": "Brass Ritual Diya Lamp",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "1300",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/brass-ritual-diya/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/brass-ritual-diya/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Home Decor",
+      "description": "A breathable natural-fibre throw in warm sand, draped over the sofa arm for slow evenings. Softens with every wash. 130 × 180 cm, fringed, cotton-linen blend.",
+      "name": "Natural Linen Throw Blanket",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "1500",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/natural-linen-throw/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/natural-linen-throw/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Home Decor",
+      "description": "Flame-free fragrance for entryways and bathrooms. Earthy vetiver with green sage, steady for weeks. 120 ml, 6 fibre reeds, lasts approx. 6–8 weeks.",
+      "name": "Reed Diffuser — Vetiver & Sage",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "700",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/reed-diffuser-vetiver/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/reed-diffuser-vetiver/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Wellness",
+      "description": "A golden herb-infused body oil for slow massage and after-bath moisture. Sesame, herbs & rose. 100 ml glass dropper bottle.",
+      "name": "Ayurvedic Body Massage Oil",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "450",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/ayurvedic-body-oil/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/ayurvedic-body-oil/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Wellness",
+      "description": "Pink mineral salts with dried rose petals. A handful in warm water turns an ordinary bath into a small ceremony. 300 g glass jar with spoon, approx. 6–8 baths.",
+      "name": "Rose Petal Bath Salts",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "350",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/rose-bath-salts/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/rose-bath-salts/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Wellness",
+      "description": "A caffeine-free evening blend of chamomile, tulsi and lemongrass. Steep, breathe, and let the house go quiet. 100 g loose leaf, approx. 40 cups.",
+      "name": "Herbal Calm Tea Blend",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "300",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/herbal-calm-tea/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/herbal-calm-tea/"
+    },
+    {
+      "@type": "Product",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vianjali"
+      },
+      "category": "Wellness",
+      "description": "A light daily serum with aloe and green botanical extracts for a fresh, hydrated feel under moisturiser or makeup. 30 ml glass dropper, 3–4 drops morning and night.",
+      "name": "Botanical Face Serum",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "price": "550",
+        "priceCurrency": "INR",
+        "url": "https://vivekkumardev31-design.github.io/vianjali/products/botanical-face-serum/"
+      },
+      "url": "https://vivekkumardev31-design.github.io/vianjali/products/botanical-face-serum/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#">
+      <img src="assets/logo.png" alt="Vianjali logo — sage and gold leaf emblem">
+      <span><span class="brand-name">VIANJALI</span><br><span class="brand-tag">Lifestyle • Wellness • Home</span></span>
+    </a>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">@vianjali_co</a>
+      <button class="cart-btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="assets/logo.png" alt="Vianjali — Lifestyle • Wellness • Home">
+  <h1>VIANJALI</h1>
+  <div class="tag">Lifestyle • Wellness • Home</div>
+  <p>Handcrafted floral candles, home decor &amp; wellness essentials — made to make your home glow and smell beautiful. Cash on Delivery available across India.</p>
+  <a class="cta" href="#shop">Shop the Collection</a>
+  <div class="badges"><span>Cash on Delivery</span><span>Premium quality</span><span>Fair prices</span><span>DM to order</span></div>
+</div>
+
+<div class="note-static" role="note"><strong>Please note:</strong> this is the static GitHub Pages version of the Vianjali website. The cart works in your browser, and the Cash on Delivery form collects your order details — but orders are <strong>not saved on a server</strong> here. After placing an order, please confirm it on WhatsApp / call <a href="tel:7808816874">7808816874</a> or DM <a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">@vianjali_co</a> on Instagram.</div>
+
+<section id="shop">
+  <h2>Our Collection</h2>
+  <p class="sub">Floral candles, home decor &amp; wellness — every price below MRP.</p>
+  <div class="filters" id="filters">
+    <button class="active" data-cat="all" onclick="filterCat('all',this)">All</button>
+    <button data-cat="candles" onclick="filterCat('candles',this)">Candles</button>
+    <button data-cat="decor" onclick="filterCat('decor',this)">Home Decor</button>
+    <button data-cat="wellness" onclick="filterCat('wellness',this)">Wellness</button>
+  </div>
+  <div class="grid" id="product-grid"></div>
+</section>
+
+<section id="about">
+  <h2>About Vianjali</h2>
+  <p class="sub">Vianjali is a lifestyle brand for beautiful, calm homes — floral candles that glow softly and smell like perfume, decor that warms a room, and wellness essentials for slow evenings. Premium feel, honest prices.</p>
+</section>
+
+<footer>
+  <img src="assets/logo.png" alt="Vianjali logo">
+  <h3>VIANJALI</h3>
+  <div class="tag">Lifestyle • Wellness • Home</div>
+  <p>Order on Instagram <a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">@vianjali_co</a> &nbsp;•&nbsp; Call / WhatsApp <a href="tel:7808816874">7808816874</a><br>Cash on Delivery available • Prices include all taxes • Shipping across India</p>
+  <p style="font-size:12px;color:#9aa08f">© 2026 Vianjali Lifestyle Co. All rights reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <button class="close" onclick="closeCart()" aria-label="Close cart">×</button>
+  <h2>Your Cart</h2>
+  <p style="font-size:13px;color:#6b6f66">Cash on Delivery (COD) • Free delivery on orders above ₹999</p>
+  <div id="cart-items" style="margin-top:12px"></div>
+  <div class="cart-total" id="cart-total"></div>
+  <div id="checkout-area"></div>
+</aside>
+
+<script>
+const PRODUCTS = [
+  {id:1,  name:"Rose-Shaped Scented Candle", cat:"candles", scent:"Rose & soft musk", detail:"120g • Rose-shaped • Bestseller", price:450, mrp:549, stock:40, tag:"Bestseller"},
+  {id:2,  name:"Jasmine Mogra Jar Candle", cat:"candles", scent:"Jasmine & neroli", detail:"200g • Glass jar", price:550, mrp:699, stock:36, tag:""},
+  {id:3,  name:"Lavender Frosted Jar Candle", cat:"candles", scent:"Lavender & cashmere", detail:"220g • Frosted jar, wooden lid", price:600, mrp:749, stock:32, tag:""},
+  {id:4,  name:"Tuberose & Jasmine Two-Wick Candle", cat:"candles", scent:"Tuberose & jasmine", detail:"450g • Large two-wick • Strongest glow", price:1100, mrp:1399, stock:18, tag:"Strongest glow"},
+  {id:5,  name:"Pink Peony Flower Jar Candle", cat:"candles", scent:"Peony & blush rose", detail:"250g • Flower topper jar", price:700, mrp:899, stock:24, tag:""},
+  {id:6,  name:"Sandalwood & Amber Glass Candle", cat:"candles", scent:"Sandalwood & amber", detail:"220g • Amber glass, wooden lid", price:650, mrp:799, stock:30, tag:""},
+  {id:7,  name:"Eucalyptus & Lemongrass Square Jar Candle", cat:"candles", scent:"Eucalyptus & lemongrass", detail:"180g • Square glass jar", price:500, mrp:649, stock:28, tag:""},
+  {id:8,  name:"Ceramic Vase with Pampas Stems", cat:"decor", scent:"Home decor", detail:"Ceramic vase, 20cm • With pampas stems", price:900, mrp:1199, stock:20, tag:""},
+  {id:9,  name:"Brass Ritual Diya Lamp", cat:"decor", scent:"Home decor", detail:"Solid brass, 14cm", price:1300, mrp:1599, stock:15, tag:""},
+  {id:10, name:"Natural Linen Throw Blanket", cat:"decor", scent:"Home decor", detail:"130 × 180cm • Natural linen", price:1500, mrp:1899, stock:16, tag:""},
+  {id:11, name:"Reed Diffuser — Vetiver & Sage", cat:"wellness", scent:"Vetiver & sage", detail:"120ml • Reed diffuser", price:700, mrp:899, stock:26, tag:""},
+  {id:12, name:"Ayurvedic Body Massage Oil", cat:"wellness", scent:"Ayurvedic blend", detail:"100ml • Body massage oil", price:450, mrp:599, stock:34, tag:""},
+  {id:13, name:"Rose Petal Bath Salts", cat:"wellness", scent:"Rose petal", detail:"300g • Bath salts", price:350, mrp:449, stock:38, tag:""},
+  {id:14, name:"Herbal Calm Tea Blend", cat:"wellness", scent:"Herbal calm", detail:"100g • Tea blend", price:300, mrp:399, stock:44, tag:""},
+  {id:15, name:"Botanical Face Serum", cat:"wellness", scent:"Botanical", detail:"30ml • Face serum", price:550, mrp:699, stock:30, tag:""}
+];
+let cart = JSON.parse(localStorage.getItem('vianjali_cart') || '{}');
+let currentCat = 'all';
+
+function saveCart(){ localStorage.setItem('vianjali_cart', JSON.stringify(cart)); updateCount(); }
+function updateCount(){
+  const n = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cart-count').textContent = n;
+}
+function renderProducts(){
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = PRODUCTS.filter(p => currentCat==='all' || p.cat===currentCat).map(p => {
+    const save = Math.round((1 - p.price/p.mrp)*100);
+    return `<article class="card">
+      <div class="visual" aria-hidden="true">
+        <div class="candle"><span class="flame-glow"></span><span class="wick"></span><span class="flame"></span></div>
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="scent">${p.scent}</div>
+        <div class="detail">${p.detail}</div>
+        ${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ''}
+        <div class="price-row"><span class="price">₹${p.price}</span><span class="mrp">₹${p.mrp}</span><span class="save">Save ${save}%</span></div>
+        <div class="stock">In stock: ${p.stock}</div>
+        <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+function filterCat(cat, btn){
+  currentCat = cat;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1;
+  saveCart();
+  openCart();
+}
+function changeQty(id, d){
+  cart[id] = (cart[id]||0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  saveCart();
+  renderCart();
+}
+function cartEntries(){ return Object.entries(cart).map(([id,qty])=>({p:PRODUCTS.find(x=>x.id==id), qty})); }
+function cartTotal(){ return cartEntries().reduce((s,e)=>s + e.p.price*e.qty, 0); }
+function renderCart(){
+  const box = document.getElementById('cart-items');
+  const entries = cartEntries();
+  if (!entries.length){
+    box.innerHTML = '<p style="color:#6b6f66">Your cart is empty.</p>';
+    document.getElementById('cart-total').textContent = '';
+    document.getElementById('checkout-area').innerHTML = '';
+    return;
+  }
+  box.innerHTML = entries.map(e => `<div class="cart-item">
+    <span>${e.p.name}<br><small>₹${e.p.price} each</small></span>
+    <span class="qty"><button onclick="changeQty(${e.p.id},-1)" aria-label="Decrease">−</button> ${e.qty} <button onclick="changeQty(${e.p.id},1)" aria-label="Increase">+</button></span>
+    <strong>₹${e.p.price*e.qty}</strong></div>`).join('');
+  const total = cartTotal();
+  const delivery = total >= 999 ? 0 : 49;
+  document.getElementById('cart-total').textContent = 'Total: ₹' + total + (delivery ? ' + ₹49 delivery' : ' • Free delivery');
+  document.getElementById('checkout-area').innerHTML = `
+    <form class="checkout-form" onsubmit="placeOrder(event)">
+      <h3 style="margin-top:8px">Cash on Delivery — Your Details</h3>
+      <label for="f-name">Full name</label><input id="f-name" required>
+      <label for="f-phone">Phone (10-digit)</label><input id="f-phone" required pattern="[0-9]{10}" title="Enter a 10-digit phone number">
+      <label for="f-address">Delivery address</label><textarea id="f-address" rows="3" required></textarea>
+      <label for="f-pin">Pincode</label><input id="f-pin" required pattern="[0-9]{6}" title="Enter a 6-digit pincode">
+      <button type="submit">Place COD Order — ₹${total + delivery}</button>
+      <p style="font-size:12px;color:#6b6f66;margin-top:8px">Static site: this order is shown in your browser only and is not saved on a server. Please confirm on WhatsApp / call 7808816874 or DM @vianjali_co.</p>
+    </form><div id="order-result"></div>`;
+}
+function placeOrder(ev){
+  ev.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const total = cartTotal();
+  const delivery = total >= 999 ? 0 : 49;
+  const orderNo = 'VJ' + Date.now().toString().slice(-6);
+  const items = cartEntries().map(e => `${e.qty} × ${e.p.name}`).join('; ');
+  document.getElementById('order-result').innerHTML = `<div class="order-success">
+    <strong>Thank you, ${name}! Your COD order ${orderNo} is noted in this browser.</strong><br>
+    ${items}<br>Pay on delivery: <strong>₹${total + delivery}</strong><br>
+    This static site does not save orders on a server — please confirm now on WhatsApp / call <a href="tel:7808816874">7808816874</a> or DM <a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">@vianjali_co</a>, quoting order ${orderNo}.</div>`;
+  cart = {};
+  saveCart();
+  renderCart();
+  document.getElementById('cart-items').innerHTML = '';
+  document.getElementById('cart-total').textContent = '';
+}
+function openCart(){ renderCart(); document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
+function closeCart(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+renderProducts();
+updateCount();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Vianjali","description":"Lifestyle • Wellness • Home — floral candles, home decor & wellness.","url":"https://vivekkumardev31-design.github.io/vianjali/","telephone":"+91-7808816874","sameAs":["https://www.instagram.com/vianjali_co/"]}
+</script>
+</body>
+</html>
