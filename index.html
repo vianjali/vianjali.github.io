@@ -1,79 +1,444 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vianjali — Lifestyle • Wellness • Home | Floral Candles, Home Decor & Wellness</title>
-<meta name="description" content="Vianjali floral scented candles, home decor and wellness. Rose, jasmine, lavender, tuberose and peony candles that glow naturally and smell like perfume. Order on WhatsApp, COD available.">
-<meta property="og:title" content="Vianjali — Lifestyle • Wellness • Home"><meta property="og:description" content="Floral candles, home decor & wellness. DM to order."><meta property="og:image" content="og-image.png"><meta property="og:type" content="website">
+<meta name="description" content="Vianjali floral scented candles, home decor and wellness. Rose, jasmine, lavender, tuberose and peony candles. Add to cart, COD available, order on WhatsApp 7808816874.">
+<meta property="og:title" content="Vianjali — Lifestyle • Wellness • Home"><meta property="og:description" content="Floral candles, home decor & wellness."><meta property="og:image" content="og-image.png"><meta property="og:type" content="website">
 <link rel="icon" href="assets/img/logo-small.jpg">
 <style>
-*{box-sizing:border-box}:root{--sage:#6b7a5a;--deep:#22301f;--gold:#b49a5e;--cream:#f5f1e8;--ink:#2b2b28}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream)}
-a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
-header{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e3d9c4;display:flex;align-items:center;gap:12px;padding:10px 5vw}
-header img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+*{box-sizing:border-box}:root{--sage:#6b7a5a;--deep:#22301f;--gold:#b49a5e;--gold2:#e8cf8a;--cream:#f5f1e8;--ink:#2b2b28;--green:#25d366}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);padding-bottom:0}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:40;background:rgba(245,241,232,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e3d9c4;display:flex;align-items:center;gap:12px;padding:10px 5vw}
+header .logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
 .brand b{letter-spacing:3px;font-size:20px;color:var(--deep)}.brand small{display:block;letter-spacing:2px;color:var(--gold);font-size:9px}
-nav{margin-left:auto;display:flex;gap:18px;font-size:14px}nav a:hover{color:var(--gold)}
-.hero{background:radial-gradient(ellipse at 70% 20%,#42543a,var(--deep) 65%);color:var(--cream);display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:56px 5vw;overflow:hidden;position:relative}
-.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.05;margin:10px 0;font-weight:400}.hero h1 i{color:#e8cf8a}
-.eyebrow{letter-spacing:4px;color:#e8cf8a;font-size:12px}.hero p{font-size:18px;line-height:1.6;opacity:.92;max-width:540px}
-.cta{display:inline-block;background:var(--gold);color:#fff;padding:14px 26px;border-radius:99px;margin:14px 10px 0 0;font-size:16px}
-.cta.ghost{background:transparent;border:1px solid #e8cf8a;color:#e8cf8a}
-.arch{border-radius:220px 220px 18px 18px;overflow:hidden;border:2px solid rgba(212,175,55,.6);box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative;max-height:640px}
-.arch video,.arch img{width:100%;height:100%;object-fit:cover}
+nav{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:14px}nav a:hover{color:var(--gold)}
+.iconbtn{position:relative;border:1px solid #d8cba6;background:#fff;border-radius:99px;padding:9px 14px;font-size:14px;color:var(--deep)}
+.iconbtn .n{position:absolute;top:-7px;right:-5px;background:var(--gold);color:#fff;border-radius:99px;font-size:11px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.hero{background:radial-gradient(ellipse at 70% 20%,#42543a,var(--deep) 65%);color:var(--cream);display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:52px 5vw;overflow:hidden}
+.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.05;margin:10px 0;font-weight:400}.hero h1 i{color:var(--gold2)}
+.eyebrow{letter-spacing:4px;color:var(--gold2);font-size:12px}.hero p{font-size:18px;line-height:1.6;opacity:.92;max-width:540px}
+.cta{display:inline-block;background:var(--gold);color:#fff;padding:14px 26px;border-radius:99px;margin:14px 10px 0 0;font-size:16px;border:0}
+.cta.ghost{background:transparent;border:1px solid var(--gold2);color:var(--gold2)}
+.arch{border-radius:220px 220px 18px 18px;overflow:hidden;border:2px solid rgba(212,175,55,.6);box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative;max-height:620px}
+.arch video{width:100%;height:100%;object-fit:cover;display:block}
 .flame{position:absolute;left:50%;top:42%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#ffb84d 45%,transparent 72%);filter:blur(1px);animation:flick 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes flick{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.25) translateY(-2px);opacity:1}}
 .marquee{background:var(--gold);color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;letter-spacing:3px;font-size:13px}
 .marquee span{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:56px 5vw}h2{font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--deep);margin:0 0 8px}.sub{color:#6d6a5f;margin-bottom:26px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}.filters button{border:1px solid var(--gold);background:#fff;color:var(--deep);padding:9px 18px;border-radius:99px;cursor:pointer;font-family:inherit}
+section{padding:52px 5vw}h2{font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--deep);margin:0 0 8px}.sub{color:#6d6a5f;margin-bottom:22px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{border:1px solid var(--gold);background:#fff;color:var(--deep);padding:9px 16px;border-radius:99px}
 .filters button.on{background:var(--deep);color:var(--cream)}
+.toolbar input,.toolbar select{padding:10px 14px;border:1px solid #d8cba6;border-radius:99px;background:#fff;font-family:inherit;font-size:14px}
+.toolbar input{flex:1;min-width:170px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
-.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(34,48,31,.12);transition:transform .35s,box-shadow .35s}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(34,48,31,.12);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(34,48,31,.2)}
-.ph{position:relative;aspect-ratio:4/5;overflow:hidden}.ph>img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover .ph>img{transform:scale(1.06)}
-.wm{position:absolute;top:10px;left:10px;background:rgba(245,241,232,.9);border-radius:99px;padding:4px 10px 4px 4px;font-size:10px;letter-spacing:2px;display:flex;align-items:center;gap:6px}.wm img{width:20px;height:20px;border-radius:50%}
-.badge{position:absolute;top:10px;right:10px;background:var(--gold);color:#fff;font-size:11px;padding:5px 10px;border-radius:99px}
-.card .flame{opacity:0}.card:hover .flame{opacity:1}
-.cb{padding:16px}.cb small{color:var(--gold);letter-spacing:1.5px;font-size:9px}.cb h3{margin:6px 0 4px;font-size:18px;font-weight:400}.cb p{margin:0;color:#777;font-size:14px}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer}.ph svg{width:100%;height:100%;display:block}
+.wm{position:absolute;top:10px;left:10px;background:rgba(245,241,232,.92);border-radius:99px;padding:4px 10px 4px 4px;font-size:10px;letter-spacing:2px;display:flex;align-items:center;gap:6px;z-index:2}.wm img{width:20px;height:20px;border-radius:50%}
+.badge{position:absolute;top:10px;right:52px;background:var(--gold);color:#fff;font-size:11px;padding:5px 10px;border-radius:99px;z-index:2}
+.heart{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid #e3d9c4;background:rgba(255,255,255,.94);font-size:17px;color:#b9a888;line-height:1}
+.heart.on{color:#c0392b;border-color:#e8b4ac}
+.cb{padding:16px;display:flex;flex-direction:column;flex:1}.cb small{color:var(--gold);letter-spacing:1.5px;font-size:9px}.cb h3{margin:6px 0 4px;font-size:18px;font-weight:400;cursor:pointer}.cb p{margin:0;color:#777;font-size:14px}
 .price{margin:12px 0;font-size:20px;color:var(--deep)}.price s{color:#aaa;font-size:15px}.price em{color:var(--sage);font-size:13px;font-style:normal}
-.btn{display:block;text-align:center;background:#25d366;color:#fff;padding:12px;border-radius:12px;font-size:15px}
+.btnrow{display:flex;gap:8px;margin-top:auto}.btn{flex:1;text-align:center;background:var(--deep);color:var(--cream);padding:12px 8px;border-radius:12px;font-size:14px;border:0}
+.btn.wa-btn{background:var(--green);color:#fff;flex:0 0 46px;font-size:17px}
+.btn:active{transform:scale(.98)}
+.empty{grid-column:1/-1;text-align:center;color:#777;padding:40px 0}
 .ritual{background:var(--deep);color:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
-.ritual img{border-radius:18px;max-height:560px;width:100%;object-fit:cover}.ritual h2{color:#e8cf8a}.ritual p{line-height:1.7;opacity:.92}
+.ritual img{border-radius:18px;max-height:560px;width:100%;object-fit:cover}.ritual h2{color:var(--gold2)}.ritual p{line-height:1.7;opacity:.92}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.gallery img{border-radius:14px;aspect-ratio:9/16;object-fit:cover;width:100%}
 details{background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:12px}summary{cursor:pointer;font-size:17px;color:var(--deep)}details p{color:#666;line-height:1.6}
 footer{background:var(--deep);color:var(--cream);text-align:center;padding:44px 5vw}footer img{width:90px;height:90px;border-radius:50%;margin:0 auto 12px;object-fit:cover}
 .reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
-.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:14px 20px;border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:30}
-@media(max-width:760px){.hero,.ritual{grid-template-columns:1fr}nav a:not(:last-child){display:none}.arch{max-height:480px}}
+/* drawer + modals */
+.overlay{position:fixed;inset:0;background:rgba(20,28,18,.55);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--cream);z-index:70;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.3)}
+.drawer.open{transform:none}
+.drawer header{position:static;background:transparent}
+.drawer .body{flex:1;overflow:auto;padding:16px 20px}
+.drawer .foot{padding:16px 20px;border-top:1px solid #e3d9c4;background:#fff}
+.x{margin-left:auto;border:0;background:none;font-size:24px;color:var(--deep)}
+.citem{display:flex;gap:12px;background:#fff;border-radius:14px;padding:10px;margin-bottom:12px}
+.citem .thumb{width:64px;height:80px;border-radius:10px;overflow:hidden;flex:0 0 64px}.citem .thumb svg{width:100%;height:100%}
+.citem h4{margin:2px 0;font-size:15px;font-weight:400}.citem .p{color:var(--deep)}
+.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid #d8cba6;border-radius:99px;padding:2px 8px;margin-top:6px}
+.qty button{border:0;background:none;font-size:17px;color:var(--deep);padding:2px 4px}
+.remove{border:0;background:none;color:#b04a3a;font-size:13px;padding:0;margin-top:6px}
+.progress{background:#e9e1cd;border-radius:99px;height:10px;overflow:hidden;margin:8px 0 14px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width .4s}
+.tot{display:flex;justify-content:space-between;margin:6px 0;font-size:15px}.tot.grand{font-size:19px;color:var(--deep);border-top:1px dashed #d8cba6;padding-top:10px}
+.save{color:var(--sage)}
+.bigbtn{width:100%;background:var(--deep);color:var(--cream);border:0;padding:15px;border-radius:14px;font-size:16px;margin-top:10px}
+.bigbtn.green{background:var(--green);color:#fff}.bigbtn.gold{background:var(--gold);color:#fff}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:var(--cream);width:min(640px,100vw);max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;padding:22px;position:relative;animation:up .3s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:761px){.modal{align-items:center}.sheet{border-radius:22px}}
+.sheet h3{margin:0 30px 4px 0;font-size:24px;font-weight:400;color:var(--deep)}
+.qv{display:grid;grid-template-columns:1fr 1fr;gap:18px}.qv .ph{border-radius:16px}
+.field{margin:12px 0}.field label{display:block;font-size:13px;letter-spacing:1px;color:#6d6a5f;margin-bottom:5px}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid #d8cba6;border-radius:12px;background:#fff;font-family:inherit;font-size:15px}
+.pay{display:flex;gap:10px}.pay label{flex:1;border:1px solid #d8cba6;background:#fff;border-radius:12px;padding:13px;cursor:pointer;font-size:15px}
+.pay input{accent-color:var(--sage)}
+.note{background:#fff7e0;border:1px solid #ecd9a0;border-radius:12px;padding:10px 14px;font-size:14px;color:#6d5a1f;margin-top:10px;display:none}
+.err{color:#b04a3a;font-size:14px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:var(--deep);color:var(--cream);padding:12px 22px;border-radius:99px;z-index:90;opacity:0;pointer-events:none;transition:.3s;font-size:15px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.bottomnav{display:none}
+@media(max-width:760px){
+ .hero,.ritual{grid-template-columns:1fr}nav a{display:none}.arch{max-height:460px}.qv{grid-template-columns:1fr}
+ body{padding-bottom:66px}
+ .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(245,241,232,.97);border-top:1px solid #e3d9c4}
+ .bottomnav button{flex:1;border:0;background:none;padding:9px 0 11px;font-size:12px;color:var(--deep);position:relative}
+ .bottomnav .ic{display:block;font-size:19px}
+ .bottomnav .n{position:absolute;top:3px;right:calc(50% - 24px);background:var(--gold);color:#fff;border-radius:99px;font-size:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+}
 </style></head><body>
-<header><img src="assets/img/logo-small.jpg" alt="Vianjali logo"><div class="brand"><b>VIANJALI</b><small>LIFESTYLE • WELLNESS • HOME</small></div>
-<nav><a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/vianjali_co/" target="_blank">Instagram</a></nav></header>
+<header><img class="logo" src="assets/img/logo-small.jpg" alt="Vianjali logo"><div class="brand"><b>VIANJALI</b><small>LIFESTYLE • WELLNESS • HOME</small></div>
+<nav><a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">Instagram</a>
+<button class="iconbtn" onclick="showWishlist()" aria-label="Wishlist">♡<span class="n" id="wishCount">0</span></button>
+<button class="iconbtn" onclick="openCart()" aria-label="Cart">🛒 Cart<span class="n" id="cartCount">0</span></button></nav></header>
+
 <div class="hero"><div><div class="eyebrow">FLORAL CANDLES · HOME DECOR · WELLNESS</div>
 <h1>A long day<br>ends <i>here.</i></h1><p>Light a candle. Breathe in calm. Vianjali floral candles — scents that feel like perfume, glow that feels like home.</p>
-<a class="cta" href="#shop">Shop the collection</a><a class="cta ghost" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali">Order on WhatsApp</a>
-<p style="font-size:14px">Rose · Jasmine · Lavender · Tuberose · Peony &nbsp;|&nbsp; COD available</p></div>
+<a class="cta" href="#shop">Shop the collection</a><button class="cta ghost" onclick="openCart()">View cart</button>
+<p style="font-size:14px">Rose · Jasmine · Lavender · Tuberose · Peony &nbsp;|&nbsp; COD available · ₹999+ par free delivery</p></div>
 <div class="arch"><video autoplay muted loop playsinline poster="assets/img/hero.jpg"><source src="assets/img/hero.mp4" type="video/mp4"></video><span class="flame"></span></div></div>
-<div class="marquee"><span>VIANJALI ✦ LIFESTYLE • WELLNESS • HOME ✦ FLORAL CANDLES ✦ DM TO ORDER ✦ 7808816874 ✦ VIANJALI ✦ LIFESTYLE • WELLNESS • HOME ✦ FLORAL CANDLES ✦ DM TO ORDER ✦ 7808816874 ✦&nbsp;</span></div>
-<section id="shop"><h2>The Collection</h2><p class="sub">15 products + Floral Trio Gift Bundle. Prices below MRP, premium feel, order in one tap.</p>
-<div class="filters"><button class="on" data-f="All">All</button><button data-f="Candles">Candles</button><button data-f="Home Decor">Home Decor</button><button data-f="Wellness">Wellness</button><button data-f="Gifting">Gifting</button></div>
-<div class="grid"><article class="card reveal" data-cat="Candles"><div class="ph"><img loading="lazy" src="assets/img/rose.jpg" alt="Rose-Shaped Scented Candle"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="badge">Bestseller</span><span class="flame"></span></div><div class="cb"><small>Candles · LIFESTYLE • WELLNESS • HOME</small><h3>Rose-Shaped Scented Candle</h3><p>Rose & soft musk · 120 g</p><div class="price">₹450 <s>₹549</s> <em>18% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Rose-Shaped%20Scented%20Candle%20(%E2%82%B9450)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Candles"><div class="ph"><img loading="lazy" src="assets/img/calm.jpg" alt="Jasmine Mogra Jar Candle"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Candles · LIFESTYLE • WELLNESS • HOME</small><h3>Jasmine Mogra Jar Candle</h3><p>Jasmine & neroli · 200 g glass jar</p><div class="price">₹550 <s>₹699</s> <em>21% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Jasmine%20Mogra%20Jar%20Candle%20(%E2%82%B9550)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Candles"><div class="ph"><img loading="lazy" src="assets/img/evening.jpg" alt="Lavender Frosted Jar Candle"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Candles · LIFESTYLE • WELLNESS • HOME</small><h3>Lavender Frosted Jar Candle</h3><p>Lavender & cashmere · 220 g</p><div class="price">₹600 <s>₹749</s> <em>20% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Lavender%20Frosted%20Jar%20Candle%20(%E2%82%B9600)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Candles"><div class="ph"><img loading="lazy" src="assets/img/home.jpg" alt="Tuberose & Jasmine Two-Wick Candle"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="badge">Strongest glow</span><span class="flame"></span></div><div class="cb"><small>Candles · LIFESTYLE • WELLNESS • HOME</small><h3>Tuberose & Jasmine Two-Wick Candle</h3><p>Tuberose & jasmine · 450 g</p><div class="price">₹1,100 <s>₹1,399</s> <em>21% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Tuberose%20&%20Jasmine%20Two-Wick%20Candle%20(%E2%82%B91100)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Candles"><div class="ph"><img loading="lazy" src="assets/img/rose2.jpg" alt="Pink Peony Flower Jar Candle"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Candles · LIFESTYLE • WELLNESS • HOME</small><h3>Pink Peony Flower Jar Candle</h3><p>Peony & blush rose · 250 g</p><div class="price">₹700 <s>₹899</s> <em>22% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Pink%20Peony%20Flower%20Jar%20Candle%20(%E2%82%B9700)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Candles"><div class="ph"><img loading="lazy" src="assets/img/story3-cover.jpg" alt="Sandalwood & Amber Glass Candle"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Candles · LIFESTYLE • WELLNESS • HOME</small><h3>Sandalwood & Amber Glass Candle</h3><p>Sandalwood & amber · 220 g</p><div class="price">₹650 <s>₹799</s> <em>19% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Sandalwood%20&%20Amber%20Glass%20Candle%20(%E2%82%B9650)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Candles"><div class="ph"><img loading="lazy" src="assets/img/story2-cover.jpg" alt="Eucalyptus & Lemongrass Square Jar Candle"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Candles · LIFESTYLE • WELLNESS • HOME</small><h3>Eucalyptus & Lemongrass Square Jar Candle</h3><p>Eucalyptus & lemongrass · 180 g</p><div class="price">₹500 <s>₹649</s> <em>23% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Eucalyptus%20&%20Lemongrass%20Square%20Jar%20Candle%20(%E2%82%B9500)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Home Decor"><div class="ph"><img loading="lazy" src="assets/img/home.jpg" alt="Ceramic Vase with Pampas Stems"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Home Decor · LIFESTYLE • WELLNESS • HOME</small><h3>Ceramic Vase with Pampas Stems</h3><p>Vase 20 cm · 3 pampas stems</p><div class="price">₹900 <s>₹1,199</s> <em>25% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Ceramic%20Vase%20with%20Pampas%20Stems%20(%E2%82%B9900)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Home Decor"><div class="ph"><img loading="lazy" src="assets/img/evening.jpg" alt="Brass Ritual Diya Lamp"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Home Decor · LIFESTYLE • WELLNESS • HOME</small><h3>Brass Ritual Diya Lamp</h3><p>Solid brass · 14 cm</p><div class="price">₹1,300 <s>₹1,599</s> <em>19% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Brass%20Ritual%20Diya%20Lamp%20(%E2%82%B91300)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Home Decor"><div class="ph"><img loading="lazy" src="assets/img/calm.jpg" alt="Natural Linen Throw Blanket"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Home Decor · LIFESTYLE • WELLNESS • HOME</small><h3>Natural Linen Throw Blanket</h3><p>130 × 180 cm · fringed</p><div class="price">₹1,500 <s>₹1,899</s> <em>21% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Natural%20Linen%20Throw%20Blanket%20(%E2%82%B91500)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Wellness"><div class="ph"><img loading="lazy" src="assets/img/reel-cover.jpg" alt="Reed Diffuser — Vetiver & Sage"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Wellness · LIFESTYLE • WELLNESS • HOME</small><h3>Reed Diffuser — Vetiver & Sage</h3><p>120 ml · 6 fibre reeds</p><div class="price">₹700 <s>₹899</s> <em>22% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Reed%20Diffuser%20—%20Vetiver%20&%20Sage%20(%E2%82%B9700)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Wellness"><div class="ph"><img loading="lazy" src="assets/img/rose2.jpg" alt="Ayurvedic Body Massage Oil"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Wellness · LIFESTYLE • WELLNESS • HOME</small><h3>Ayurvedic Body Massage Oil</h3><p>Sesame, herbs & rose · 100 ml</p><div class="price">₹450 <s>₹599</s> <em>25% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Ayurvedic%20Body%20Massage%20Oil%20(%E2%82%B9450)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Wellness"><div class="ph"><img loading="lazy" src="assets/img/rose.jpg" alt="Rose Petal Bath Salts"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Wellness · LIFESTYLE • WELLNESS • HOME</small><h3>Rose Petal Bath Salts</h3><p>Rose & Himalayan salt · 300 g</p><div class="price">₹350 <s>₹449</s> <em>22% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Rose%20Petal%20Bath%20Salts%20(%E2%82%B9350)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Wellness"><div class="ph"><img loading="lazy" src="assets/img/calm.jpg" alt="Herbal Calm Tea Blend"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Wellness · LIFESTYLE • WELLNESS • HOME</small><h3>Herbal Calm Tea Blend</h3><p>Chamomile, tulsi & lemongrass · 100 g</p><div class="price">₹300 <s>₹399</s> <em>25% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Herbal%20Calm%20Tea%20Blend%20(%E2%82%B9300)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Wellness"><div class="ph"><img loading="lazy" src="assets/img/evening.jpg" alt="Botanical Face Serum"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="flame"></span></div><div class="cb"><small>Wellness · LIFESTYLE • WELLNESS • HOME</small><h3>Botanical Face Serum</h3><p>Aloe & green botanicals · 30 ml</p><div class="price">₹550 <s>₹699</s> <em>21% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Botanical%20Face%20Serum%20(%E2%82%B9550)">Order on WhatsApp</a></div></article><article class="card reveal" data-cat="Gifting"><div class="ph"><img loading="lazy" src="assets/img/gift.jpg" alt="Floral Trio Gift Bundle"><span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span><span class="badge">Gift Set</span><span class="flame"></span></div><div class="cb"><small>Gifting · LIFESTYLE • WELLNESS • HOME</small><h3>Floral Trio Gift Bundle</h3><p>Rose + Jasmine + Lavender gift set</p><div class="price">₹1,600 <s>₹1,997</s> <em>20% off</em></div><a class="btn" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali%2C%20I%20want%20to%20order%20Floral%20Trio%20Gift%20Bundle%20(%E2%82%B91600)">Order on WhatsApp</a></div></article></div></section>
+<div class="marquee"><span>VIANJALI ✦ LIFESTYLE • WELLNESS • HOME ✦ FLORAL CANDLES ✦ COD AVAILABLE ✦ 7808816874 ✦ VIANJALI ✦ LIFESTYLE • WELLNESS • HOME ✦ FLORAL CANDLES ✦ COD AVAILABLE ✦ 7808816874 ✦&nbsp;</span></div>
+
+<section id="shop"><h2>The Collection</h2><p class="sub">15 products + Floral Trio Gift Bundle. Add to cart, checkout karo, COD ya UPI — order WhatsApp par confirm hoga.</p>
+<div class="toolbar">
+<div class="filters" id="filters"></div>
+<input id="search" type="search" placeholder="Search rose, lavender, vase…" aria-label="Search products">
+<select id="sort" aria-label="Sort products"><option value="feat">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="off">Discount: High to Low</option><option value="name">Name A–Z</option></select>
+</div>
+<div class="grid" id="grid"></div></section>
+
 <section class="ritual" id="ritual"><img src="assets/img/evening.jpg" alt="Evening candle ritual"><div><h2>The Evening Ritual</h2>
 <p>Din bhar ki thakaan ke baad, ek candle jalao. Floral khushboo kamre me phailti hai, roshni soft hoti hai, aur ghar phir se ghar lagta hai.</p>
 <p>Har Vianjali candle strong fragrance aur natural flame glow ke saath — perfume jaisi khushboo, bina overpowering hue.</p>
-<a class="cta" target="_blank" href="https://www.instagram.com/vianjali_co/">Follow @vianjali_co</a></div></section>
+<a class="cta" target="_blank" rel="noopener" href="https://www.instagram.com/vianjali_co/">Follow @vianjali_co</a></div></section>
+
 <section><h2>From Our Reels</h2><p class="sub">Real Vianjali stories — sleepless nights, mehmaan aa rahe hain, Christmas gifting.</p>
 <div class="gallery"><img loading="lazy" src="assets/img/reel-cover.jpg" alt="Vianjali story reel"><img loading="lazy" src="assets/img/story2-cover.jpg" alt="Sleepless night story"><img loading="lazy" src="assets/img/story3-cover.jpg" alt="Mehmaan story"><img loading="lazy" src="assets/img/gift.jpg" alt="Christmas gift bundle"></div></section>
+
 <section id="faq"><h2>FAQ, Shipping & Returns</h2><p class="sub">Sab sawaalon ke jawab, saaf shabdon me.</p>
-<details><summary>Order kaise karun?</summary><p>Kisi bhi product par "Order on WhatsApp" dabao, ya Instagram @vianjali_co par DM karo. Phone: 7808816874.</p></details>
-<details><summary>Payment aur COD?</summary><p>Cash on Delivery available hai. Prepaid ke liye WhatsApp par confirm kar lein.</p></details>
-<details><summary>Shipping kitne din me?</summary><p>Order confirm hone ke baad dispatch aur delivery time WhatsApp par bata diya jayega, pincode ke hisaab se.</p></details>
+<details><summary>Order kaise karun?</summary><p>Product par "Add to Cart" dabao, cart se checkout karo. Order place karne ke baad WhatsApp par order details bhej do — wahi se confirm hoga. Phone: 7808816874, Instagram: @vianjali_co.</p></details>
+<details><summary>Payment aur COD?</summary><p>Cash on Delivery available hai. UPI choose karne par UPI details WhatsApp par milengi.</p></details>
+<details><summary>Shipping kitne din me?</summary><p>₹999 ya usse zyada ke order par delivery free hai, usse kam par ₹79 delivery charge. Dispatch aur delivery time pincode ke hisaab se WhatsApp par bata diya jayega.</p></details>
 <details><summary>Return / damage?</summary><p>Product damaged pahunche to photo ke saath WhatsApp par bhejein, replacement ya refund process wahi se hoga.</p></details>
 <details><summary>Bulk / gifting orders?</summary><p>Hotels, spas, cafes aur corporate gifting ke liye WhatsApp par bulk enquiry bhejein.</p></details></section>
+
 <footer><img src="assets/img/logo-small.jpg" alt="Vianjali"><div style="letter-spacing:3px;font-size:22px">VIANJALI</div>
 <p style="color:#e8cf8a;letter-spacing:2px;font-size:11px">LIFESTYLE • WELLNESS • HOME</p>
-<p><a href="https://www.instagram.com/vianjali_co/" target="_blank">Instagram @vianjali_co</a> · <a href="https://wa.me/917808816874" target="_blank">WhatsApp 7808816874</a></p>
+<p><a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">Instagram @vianjali_co</a> · <a href="https://wa.me/917808816874" target="_blank" rel="noopener">WhatsApp 7808816874</a></p>
 <p style="opacity:.7;font-size:13px">© Vianjali Lifestyle Co.</p></footer>
-<a class="wa" target="_blank" href="https://wa.me/917808816874?text=Hi%20Vianjali">WhatsApp Order</a>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+<header><div class="brand"><b style="font-size:17px">YOUR CART</b><small>VIANJALI</small></div><button class="x" onclick="closeAll()" aria-label="Close cart">×</button></header>
+<div class="body" id="cartBody"></div>
+<div class="foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="quickModal"><div class="sheet" id="quickSheet"></div></div>
+<div class="modal" id="checkoutModal"><div class="sheet" id="checkoutSheet"></div></div>
+<div class="modal" id="confirmModal"><div class="sheet" id="confirmSheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<nav class="bottomnav">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⌂</span>Home</button>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"><span class="ic">🕯</span>Shop</button>
+<button onclick="showWishlist()"><span class="ic">♡</span>Wishlist<span class="n" id="wishCountM">0</span></button>
+<button onclick="openCart()"><span class="ic">🛒</span>Cart<span class="n" id="cartCountM">0</span></button>
+</nav>
+
 <script>
-document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.f=='All'||c.dataset.cat==b.dataset.f)?'':'none')});
-const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+"use strict";
+const WA="917808816874", FREE_AT=999, DELIVERY=79;
+const PRODUCTS=[
+{id:"rose",name:"Rose-Shaped Scented Candle",cat:"Candles",note:"Rose & soft musk · 120 g",price:450,mrp:549,badge:"Bestseller",type:"flower",c1:"#e8a7b8",c2:"#c96f8a",label:"ROSE"},
+{id:"jasmine",name:"Jasmine Mogra Jar Candle",cat:"Candles",note:"Jasmine & neroli · 200 g glass jar",price:550,mrp:699,type:"jar",c1:"#f6efdd",c2:"#d9c58f",label:"JASMINE"},
+{id:"lavender",name:"Lavender Frosted Jar Candle",cat:"Candles",note:"Lavender & cashmere · 220 g wooden lid",price:600,mrp:749,type:"jar",c1:"#c9bde0",c2:"#8f7fb8",label:"LAVENDER"},
+{id:"tuberose",name:"Tuberose & Jasmine Two-Wick Candle",cat:"Candles",note:"Tuberose & jasmine · 450 g large two-wick",price:1100,mrp:1399,badge:"Strongest glow",type:"twowick",c1:"#f3e9d2",c2:"#cbb27a",label:"TUBEROSE"},
+{id:"peony",name:"Pink Peony Flower Jar Candle",cat:"Candles",note:"Peony & blush rose · 250 g flower topper",price:700,mrp:899,type:"jar",c1:"#f4c6d4",c2:"#d98aa5",label:"PEONY"},
+{id:"sandalwood",name:"Sandalwood & Amber Glass Candle",cat:"Candles",note:"Sandalwood & amber · 220 g amber glass",price:650,mrp:799,type:"jar",c1:"#d9a05b",c2:"#9c6428",label:"SANDALWOOD"},
+{id:"eucalyptus",name:"Eucalyptus & Lemongrass Square Jar Candle",cat:"Candles",note:"Eucalyptus & lemongrass · 180 g square jar",price:500,mrp:649,type:"square",c1:"#b7cfb2",c2:"#6f9a6a",label:"EUCALYPTUS"},
+{id:"vase",name:"Ceramic Vase with Pampas Stems",cat:"Home Decor",note:"Vase 20 cm · 3 pampas stems",price:900,mrp:1199,type:"vase",c1:"#e6ddcb",c2:"#b49a5e",label:"PAMPAS VASE"},
+{id:"diya",name:"Brass Ritual Diya Lamp",cat:"Home Decor",note:"Solid brass · 14 cm",price:1300,mrp:1599,type:"diya",c1:"#e3b959",c2:"#9c741f",label:"BRASS DIYA"},
+{id:"throw",name:"Natural Linen Throw Blanket",cat:"Home Decor",note:"130 × 180 cm · fringed",price:1500,mrp:1899,type:"throw",c1:"#e8dfca",c2:"#b8a67e",label:"LINEN THROW"},
+{id:"diffuser",name:"Reed Diffuser — Vetiver & Sage",cat:"Wellness",note:"120 ml · 6 fibre reeds",price:700,mrp:899,type:"diffuser",c1:"#aebfa4",c2:"#6b7a5a",label:"VETIVER & SAGE"},
+{id:"oil",name:"Ayurvedic Body Massage Oil",cat:"Wellness",note:"Sesame, herbs & rose · 100 ml glass dropper",price:450,mrp:599,type:"bottle",c1:"#d9a05b",c2:"#8a5a1e",label:"MASSAGE OIL"},
+{id:"salts",name:"Rose Petal Bath Salts",cat:"Wellness",note:"Rose & Himalayan salt · 300 g glass jar",price:350,mrp:449,type:"salts",c1:"#f2c9d4",c2:"#cf8ba3",label:"BATH SALTS"},
+{id:"tea",name:"Herbal Calm Tea Blend",cat:"Wellness",note:"Chamomile, tulsi & lemongrass · 100 g loose leaf",price:300,mrp:399,type:"tea",c1:"#b7cfb2",c2:"#5f7d52",label:"CALM TEA"},
+{id:"serum",name:"Botanical Face Serum",cat:"Wellness",note:"Aloe & green botanicals · 30 ml glass dropper",price:550,mrp:699,type:"serum",c1:"#cfe0c2",c2:"#7d9a68",label:"FACE SERUM"},
+{id:"trio",name:"Floral Trio Gift Bundle",cat:"Gifting",note:"Rose + Jasmine + Lavender gift set",price:1600,mrp:1997,badge:"Gift Set",type:"trio",c1:"#e8a7b8",c2:"#8f7fb8",label:"FLORAL TRIO"}
+];
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+const off=p=>Math.round((1-p.price/p.mrp)*100);
+let cart={},wish=[];
+try{cart=JSON.parse(localStorage.getItem("vianjali_cart")||"{}")||{}}catch(e){cart={}}
+try{wish=JSON.parse(localStorage.getItem("vianjali_wish")||"[]")||[]}catch(e){wish=[]}
+Object.keys(cart).forEach(id=>{if(!byId(id)||!(cart[id]>0))delete cart[id]});
+wish=wish.filter(id=>byId(id));
+let filter="All",query="",sortBy="feat",wishOnly=false;
+const save=()=>{try{localStorage.setItem("vianjali_cart",JSON.stringify(cart));localStorage.setItem("vianjali_wish",JSON.stringify(wish))}catch(e){}};
+const cartQty=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const cartSubtotal=()=>Object.entries(cart).reduce((a,[id,q])=>a+byId(id).price*q,0);
+const cartMrp=()=>Object.entries(cart).reduce((a,[id,q])=>a+byId(id).mrp*q,0);
+
+/* ---- correct per-product SVG visuals (no mismatched photos) ---- */
+function label(x,y,w,p,fs){
+ return `<rect x="${x}" y="${y}" width="${w}" height="${w*0.62}" rx="6" fill="#f8f3e6" stroke="#b49a5e"/>
+ <text x="${x+w/2}" y="${y+w*0.24}" text-anchor="middle" font-family="Georgia" font-size="${fs||15}" letter-spacing="2" fill="#22301f">VIANJALI</text>
+ <text x="${x+w/2}" y="${y+w*0.42}" text-anchor="middle" font-family="Georgia" font-size="${(fs||15)*0.62}" letter-spacing="1.5" fill="#8a6d2f">${p.label}</text>
+ <text x="${x+w/2}" y="${y+w*0.55}" text-anchor="middle" font-family="Georgia" font-size="6.5" letter-spacing="1" fill="#999">LIFESTYLE • WELLNESS • HOME</text>`;
+}
+function flame(cx,cy,s){
+ return `<ellipse cx="${cx}" cy="${cy}" rx="${9*s}" ry="${15*s}" fill="#ffb84d" opacity=".9"/>
+ <ellipse cx="${cx}" cy="${cy+3*s}" rx="${4.5*s}" ry="${8*s}" fill="#fff3cf"/>
+ <circle cx="${cx}" cy="${cy}" r="${20*s}" fill="#ffcf7d" opacity=".22"/>`;
+}
+function jar(p,x,y,w,h,square){
+ const rx=square?8:16;
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${p.c1}" opacity=".92"/>
+ <rect x="${x}" y="${y}" width="${w}" height="${h*0.16}" rx="${rx}" fill="${p.c2}"/>
+ <rect x="${x+6}" y="${y+8}" width="${w*0.16}" height="${h-16}" rx="8" fill="#fff" opacity=".35"/>
+ ${label(x+w*0.18,y+h*0.38,w*0.64,p,Math.max(11,w*0.11))}`;
+}
+function visual(p){
+ const bg=`<defs><linearGradient id="g${p.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f1e2"/><stop offset="1" stop-color="${p.c1}"/></linearGradient></defs>
+ <rect width="400" height="500" fill="url(#g${p.id})"/>
+ <path d="M70 500 V190 a130 130 0 0 1 260 0 V500 Z" fill="#22301f" opacity=".10"/>
+ <ellipse cx="200" cy="438" rx="128" ry="20" fill="#22301f" opacity=".16"/>`;
+ let body="";
+ if(p.type==="jar"){body=jar(p,118,190,164,238)+flame(200,168,1.15)+`<rect x="198" y="178" width="4" height="16" fill="#5a4632"/>`}
+ else if(p.type==="square"){body=jar(p,112,205,176,222,true)+flame(200,183,1.1)+`<rect x="198" y="193" width="4" height="16" fill="#5a4632"/>`}
+ else if(p.type==="twowick"){body=jar(p,82,215,236,212)+flame(152,192,1)+flame(248,192,1)+`<rect x="150" y="202" width="4" height="15" fill="#5a4632"/><rect x="246" y="202" width="4" height="15" fill="#5a4632"/>`}
+ else if(p.type==="flower"){
+  let petals="";for(let i=0;i<8;i++){const a=i*Math.PI/4;petals+=`<ellipse cx="${200+Math.cos(a)*58}" cy="${268+Math.sin(a)*44}" rx="52" ry="34" fill="${i%2?p.c1:p.c2}" opacity=".92" transform="rotate(${i*45} ${200+Math.cos(a)*58} ${268+Math.sin(a)*44})"/>`}
+  body=petals+`<circle cx="200" cy="268" r="58" fill="${p.c1}"/><circle cx="200" cy="268" r="38" fill="#f6d7df"/>`+flame(200,252,1)+`<rect x="198" y="262" width="4" height="14" fill="#5a4632"/>`+label(140,368,120,p,14);
+ }
+ else if(p.type==="vase"){
+  let stems="";[-52,-26,0,26,52].forEach((dx,i)=>{stems+=`<path d="M200 300 Q ${200+dx*0.5} 210 ${200+dx} ${128+Math.abs(dx)*0.5}" stroke="#a98f5f" stroke-width="4" fill="none"/><ellipse cx="${200+dx}" cy="${112+Math.abs(dx)*0.5}" rx="13" ry="42" fill="#e4d3ac" transform="rotate(${dx*0.35} ${200+dx} ${112+Math.abs(dx)*0.5})"/>`});
+  body=stems+`<path d="M158 292 h84 l14 92 a20 20 0 0 1 -20 24 h-72 a20 20 0 0 1 -20 -24 Z" fill="${p.c1}" stroke="${p.c2}"/>`+label(158,330,84,p,11);
+ }
+ else if(p.type==="diya"){
+  body=`<path d="M92 330 q108 92 216 0 l-18 44 q-90 44 -180 0 Z" fill="${p.c1}" stroke="${p.c2}" stroke-width="3"/>
+  <ellipse cx="200" cy="330" rx="108" ry="20" fill="${p.c2}"/><ellipse cx="200" cy="326" rx="88" ry="14" fill="#7a5510"/>`
+  +flame(200,292,1.5)+`<rect x="170" y="404" width="60" height="14" rx="6" fill="${p.c2}"/>`+label(146,432,108,p,12);
+ }
+ else if(p.type==="throw"){
+  body=`<rect x="88" y="180" width="224" height="220" rx="18" fill="${p.c1}" stroke="${p.c2}"/>
+  <path d="M88 240 h224 M88 300 h224 M88 360 h224" stroke="${p.c2}" stroke-width="5" opacity=".55"/>
+  <path d="M110 400 v34 M145 400 v34 M180 400 v34 M215 400 v34 M250 400 v34 M285 400 v34" stroke="${p.c2}" stroke-width="5" stroke-linecap="round"/>`
+  +label(140,252,120,p,13);
+ }
+ else if(p.type==="diffuser"){
+  let reeds="";[-56,-34,-12,12,34,56].forEach(dx=>{reeds+=`<path d="M200 268 L ${200+dx} 118" stroke="#8a6d2f" stroke-width="5" stroke-linecap="round"/>`});
+  body=reeds+`<rect x="172" y="252" width="56" height="34" rx="8" fill="#5a4632"/><rect x="128" y="284" width="144" height="148" rx="18" fill="${p.c1}" opacity=".94"/><rect x="140" y="296" width="22" height="124" rx="10" fill="#fff" opacity=".35"/>`+label(152,322,96,p,11);
+ }
+ else if(p.type==="bottle"||p.type==="serum"){
+  body=`<rect x="186" y="128" width="28" height="52" rx="10" fill="#22301f"/><rect x="196" y="176" width="8" height="58" fill="#8a6d2f"/>
+  <rect x="138" y="228" width="124" height="204" rx="22" fill="${p.c1}" opacity=".95"/><rect x="152" y="244" width="20" height="170" rx="10" fill="#fff" opacity=".35"/>`
+  +label(156,292,88,p,11);
+ }
+ else if(p.type==="salts"){
+  body=`<rect x="112" y="196" width="176" height="34" rx="12" fill="#8a6d2f"/><rect x="104" y="228" width="192" height="204" rx="20" fill="#fdf8ee" opacity=".96"/>
+  <path d="M104 300 q48 -26 96 0 q48 26 96 0 v112 a20 20 0 0 1 -20 20 H124 a20 20 0 0 1 -20 -20 Z" fill="${p.c1}"/>
+  <circle cx="152" cy="348" r="13" fill="${p.c2}"/><circle cx="238" cy="378" r="16" fill="${p.c2}" opacity=".8"/><circle cx="196" cy="332" r="10" fill="#c96f8a"/>`
+  +label(146,238,108,p,12);
+ }
+ else if(p.type==="tea"){
+  body=`<path d="M118 210 h164 l14 222 H104 Z" fill="${p.c1}"/><rect x="110" y="182" width="180" height="36" rx="10" fill="${p.c2}"/>
+  <path d="M150 330 q24 -34 50 -8 q-26 30 -50 8 M206 356 q24 -34 50 -8 q-26 30 -50 8" fill="#5f7d52" opacity=".8"/>`
+  +label(142,240,116,p,13);
+ }
+ else if(p.type==="trio"){
+  const a={...p,c1:"#e8a7b8",c2:"#c96f8a",label:"ROSE"},b={...p,c1:"#f6efdd",c2:"#d9c58f",label:"JASMINE"},c={...p,c1:"#c9bde0",c2:"#8f7fb8",label:"LAVENDER"};
+  body=`<rect x="58" y="392" width="284" height="44" rx="10" fill="#22301f"/><text x="200" y="420" text-anchor="middle" font-family="Georgia" font-size="15" letter-spacing="3" fill="#e8cf8a">VIANJALI · FLORAL TRIO</text>`
+  +jar(a,66,238,86,154)+jar(b,157,208,86,184)+jar(c,248,238,86,154)
+  +flame(109,218,.75)+flame(200,188,.8)+flame(291,218,.75);
+ }
+ return `<svg viewBox="0 0 400 500" role="img" aria-label="${p.name}">${bg}${body}</svg>`;
+}
+
+/* ---- shop grid ---- */
+const CATS=["All","Candles","Home Decor","Wellness","Gifting"];
+document.getElementById("filters").innerHTML=CATS.map(c=>`<button data-f="${c}" class="${c==="All"?"on":""}">${c}</button>`).join("");
+document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ filter=b.dataset.f;wishOnly=false;render();
+});
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
+document.getElementById("sort").addEventListener("change",e=>{sortBy=e.target.value;render()});
+
+function visible(){
+ let list=PRODUCTS.filter(p=>(filter==="All"||p.cat===filter)&&(!wishOnly||wish.includes(p.id))&&(!query||(p.name+" "+p.note+" "+p.cat).toLowerCase().includes(query)));
+ if(sortBy==="low")list=[...list].sort((a,b)=>a.price-b.price);
+ if(sortBy==="high")list=[...list].sort((a,b)=>b.price-a.price);
+ if(sortBy==="off")list=[...list].sort((a,b)=>off(b)-off(a));
+ if(sortBy==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+ return list;
+}
+function render(){
+ const list=visible();
+ document.getElementById("grid").innerHTML=list.length?list.map(p=>`
+ <article class="card reveal in">
+  <div class="ph" onclick="quickView('${p.id}')">${visual(p)}
+   <span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span>
+   ${p.badge?`<span class="badge">${p.badge}</span>`:""}
+   <button class="heart ${wish.includes(p.id)?"on":""}" onclick="event.stopPropagation();toggleWish('${p.id}')" aria-label="Wishlist ${p.name}">${wish.includes(p.id)?"♥":"♡"}</button>
+  </div>
+  <div class="cb"><small>${p.cat.toUpperCase()} · LIFESTYLE • WELLNESS • HOME</small>
+   <h3 onclick="quickView('${p.id}')">${p.name}</h3><p>${p.note}</p>
+   <div class="price">${inr(p.price)} <s>${inr(p.mrp)}</s> <em>${off(p)}% off</em></div>
+   <div class="btnrow"><button class="btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+   <button class="btn wa-btn" onclick="waProduct('${p.id}')" aria-label="Order ${p.name} on WhatsApp">✆</button></div>
+  </div></article>`).join("")
+ :`<div class="empty">${wishOnly?"Wishlist khaali hai — kisi product par ♡ dabao.":"Koi product nahi mila. Search badal ke dekho."}</div>`;
+ updateCounts();
+}
+function updateCounts(){
+ const q=cartQty();
+ ["cartCount","cartCountM"].forEach(id=>document.getElementById(id).textContent=q);
+ ["wishCount","wishCountM"].forEach(id=>document.getElementById(id).textContent=wish.length);
+}
+let toastT;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200)}
+function toggleWish(id){
+ wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();render();
+ toast(wish.includes(id)?"Wishlist me add ho gaya ♡":"Wishlist se hataya");
+}
+function showWishlist(){wishOnly=true;filter="All";document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x.dataset.f==="All"));render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+function waProduct(id){const p=byId(id);window.open(`https://wa.me/${WA}?text=${encodeURIComponent("Hi Vianjali, I want to order "+p.name+" ("+inr(p.price)+")")}`,"_blank")}
+
+/* ---- cart ---- */
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();updateCounts();toast(byId(id).name+" cart me add ho gaya 🛒");renderCart()}
+function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=q;save();updateCounts();renderCart()}
+function openCart(){renderCart();document.getElementById("cartDrawer").classList.add("open");document.getElementById("overlay").classList.add("open")}
+function closeAll(){
+ document.getElementById("cartDrawer").classList.remove("open");
+ document.getElementById("overlay").classList.remove("open");
+ ["quickModal","checkoutModal","confirmModal"].forEach(id=>document.getElementById(id).classList.remove("open"));
+}
+function totals(){
+ const sub=cartSubtotal(),mrp=cartMrp(),del=sub===0?0:(sub>=FREE_AT?0:DELIVERY);
+ return{sub,mrp,save:mrp-sub,del,grand:sub+del};
+}
+function renderCart(){
+ const body=document.getElementById("cartBody"),foot=document.getElementById("cartFoot"),t=totals();
+ if(!cartQty()){
+  body.innerHTML=`<div class="empty">Cart khaali hai 🕯<br><br><button class="bigbtn gold" onclick="closeAll();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop karo</button></div>`;
+  foot.innerHTML="";return;
+ }
+ const left=Math.max(0,FREE_AT-t.sub),pct=Math.min(100,Math.round(t.sub/FREE_AT*100));
+ body.innerHTML=`
+  <p style="margin:4px 0">${left>0?`Free delivery ke liye <b>${inr(left)}</b> aur add karo`:`🎉 Free delivery mil gayi!`}</p>
+  <div class="progress"><i style="width:${pct}%"></i></div>
+  ${Object.entries(cart).map(([id,q])=>{const p=byId(id);return `
+  <div class="citem"><div class="thumb">${visual(p)}</div><div style="flex:1">
+   <h4>${p.name}</h4><div class="p">${inr(p.price)} <s style="color:#aaa">${inr(p.mrp)}</s></div>
+   <span class="qty"><button onclick="setQty('${id}',${q-1})" aria-label="Kam karo">−</button><b>${q}</b><button onclick="setQty('${id}',${q+1})" aria-label="Badhao">+</button></span>
+   <div><button class="remove" onclick="setQty('${id}',0)">Remove</button></div>
+  </div><b>${inr(p.price*q)}</b></div>`}).join("")}`;
+ foot.innerHTML=`
+  <div class="tot"><span>Subtotal</span><span>${inr(t.sub)}</span></div>
+  <div class="tot save"><span>MRP se bachat</span><span>− ${inr(t.save)}</span></div>
+  <div class="tot"><span>Delivery</span><span>${t.del===0?"FREE":inr(t.del)}</span></div>
+  <div class="tot grand"><span>Total</span><b>${inr(t.grand)}</b></div>
+  <button class="bigbtn" onclick="openCheckout()">Checkout karo →</button>
+  <button class="bigbtn green" onclick="waCart()">WhatsApp par order bhejo</button>`;
+}
+function orderLines(){
+ return Object.entries(cart).map(([id,q])=>{const p=byId(id);return `• ${p.name} × ${q} = ${inr(p.price*q)}`}).join("\n");
+}
+function waCart(){
+ const t=totals();
+ const msg=`Hi Vianjali, mujhe order karna hai:\n${orderLines()}\nSubtotal: ${inr(t.sub)}\nDelivery: ${t.del===0?"FREE":inr(t.del)}\nTotal: ${inr(t.grand)}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+/* ---- quick view ---- */
+function quickView(id){
+ const p=byId(id);
+ document.getElementById("quickSheet").innerHTML=`
+ <button class="x" style="position:absolute;top:12px;right:16px" onclick="closeAll()" aria-label="Close">×</button>
+ <div class="qv"><div class="ph">${visual(p)}<span class="wm"><img src="assets/img/logo-small.jpg" alt="">VIANJALI</span></div>
+ <div><small style="color:var(--gold);letter-spacing:2px">${p.cat.toUpperCase()}</small>
+ <h3>${p.name}</h3><p style="color:#666;line-height:1.6">${p.note}. Vianjali premium quality — sage/gold branding ke saath, gift-ready packing.</p>
+ <div class="price">${inr(p.price)} <s>${inr(p.mrp)}</s> <em>${off(p)}% off · ${inr(p.mrp-p.price)} bachat</em></div>
+ <p style="color:#666">✓ COD available<br>✓ ${inr(FREE_AT)}+ par free delivery<br>✓ WhatsApp par order confirm</p>
+ <button class="bigbtn" onclick="addToCart('${p.id}');closeAll();openCart()">Add to Cart</button>
+ <button class="bigbtn green" onclick="waProduct('${p.id}')">WhatsApp par order karo</button>
+ <button class="bigbtn gold" onclick="toggleWish('${p.id}');quickView('${p.id}')">${wish.includes(p.id)?"♥ Wishlist me hai":"♡ Wishlist me daalo"}</button>
+ </div></div>`;
+ document.getElementById("quickModal").classList.add("open");
+}
+
+/* ---- checkout ---- */
+function openCheckout(){
+ if(!cartQty())return;
+ closeAll();
+ const t=totals();
+ document.getElementById("checkoutSheet").innerHTML=`
+ <button class="x" style="position:absolute;top:12px;right:16px" onclick="closeAll()" aria-label="Close">×</button>
+ <h3>Checkout</h3><p style="color:#666;margin:4px 0 8px">${cartQty()} item · Total <b>${inr(t.grand)}</b> (delivery ${t.del===0?"FREE":inr(t.del)}, bachat ${inr(t.save)})</p>
+ <form id="coForm" novalidate>
+  <div class="field"><label>NAAM *</label><input id="coName" autocomplete="name" placeholder="Apna naam"></div>
+  <div class="field"><label>PHONE (WHATSAPP) *</label><input id="coPhone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"></div>
+  <div class="field"><label>ADDRESS *</label><textarea id="coAddr" rows="2" autocomplete="street-address" placeholder="Ghar no, gali, area, sheher, state"></textarea></div>
+  <div class="field"><label>PINCODE *</label><input id="coPin" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit pincode"></div>
+  <div class="field"><label>PAYMENT</label><div class="pay">
+   <label><input type="radio" name="pay" value="COD" checked onchange="payNote()"> 💵 Cash on Delivery</label>
+   <label><input type="radio" name="pay" value="UPI" onchange="payNote()"> 📱 UPI</label>
+  </div><div class="note" id="upiNote">UPI details WhatsApp par milengi — order place karke WhatsApp par bhej do, wahi se UPI ID milegi.</div></div>
+  <div class="field"><label>GIFT MESSAGE (OPTIONAL)</label><input id="coGift" placeholder="Gift hai to message likho"></div>
+  <div class="err" id="coErr"></div>
+  <button class="bigbtn" type="submit">Order place karo · ${inr(t.grand)}</button>
+ </form>`;
+ document.getElementById("checkoutModal").classList.add("open");
+ document.getElementById("coForm").addEventListener("submit",placeOrder);
+}
+function payNote(){
+ const v=document.querySelector('input[name="pay"]:checked').value;
+ document.getElementById("upiNote").style.display=v==="UPI"?"block":"none";
+}
+function placeOrder(e){
+ e.preventDefault();
+ const name=document.getElementById("coName").value.trim();
+ const phone=document.getElementById("coPhone").value.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+ const addr=document.getElementById("coAddr").value.trim();
+ const pin=document.getElementById("coPin").value.trim();
+ const gift=document.getElementById("coGift").value.trim();
+ const pay=document.querySelector('input[name="pay"]:checked').value;
+ const err=document.getElementById("coErr");
+ if(name.length<2)return err.textContent="Naam likho.";
+ if(!/^[6-9]\d{9}$/.test(phone))return err.textContent="Sahi 10-digit mobile number likho.";
+ if(addr.length<10)return err.textContent="Pura address likho.";
+ if(!/^\d{6}$/.test(pin))return err.textContent="Sahi 6-digit pincode likho.";
+ const t=totals(),oid="VJ"+Date.now().toString(36).toUpperCase();
+ const lines=orderLines();
+ const msg=`Hi Vianjali, naya order!\nOrder ID: ${oid}\n${lines}\nSubtotal: ${inr(t.sub)}\nDelivery: ${t.del===0?"FREE":inr(t.del)}\nTotal: ${inr(t.grand)}\nPayment: ${pay}${pay==="UPI"?" (UPI details bhej dijiye)":""}\nNaam: ${name}\nPhone: ${phone}\nAddress: ${addr} - ${pin}${gift?`\nGift message: ${gift}`:""}`;
+ try{localStorage.setItem("vianjali_last_order",JSON.stringify({oid,total:t.grand,pay,name,phone,pin,at:new Date().toISOString()}))}catch(ex){}
+ cart={};save();updateCounts();renderCart();
+ document.getElementById("checkoutModal").classList.remove("open");
+ document.getElementById("confirmSheet").innerHTML=`
+ <div style="text-align:center;padding:10px 0">
+  <div style="font-size:52px">🕯</div><h3 style="margin:6px 0">Order mil gaya, ${name.split(" ")[0]}!</h3>
+  <p style="color:#666;line-height:1.7">Order ID: <b>${oid}</b><br>Total: <b>${inr(t.grand)}</b> · Payment: <b>${pay}</b><br>
+  ${pay==="UPI"?"UPI details WhatsApp par milengi.":"Delivery par cash dena hai."}<br>
+  Order confirm karne ke liye neeche button se WhatsApp par details bhej do.</p>
+  <button class="bigbtn green" onclick="window.open('https://wa.me/${WA}?text=${encodeURIComponent(msg)}','_blank')">WhatsApp par order bhejo</button>
+  <button class="bigbtn gold" onclick="closeAll()">Shopping jaari rakho</button>
+ </div>`;
+ document.getElementById("confirmModal").classList.add("open");
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+render();renderCart();
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.05});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script></body></html>
