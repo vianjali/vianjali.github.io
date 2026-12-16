@@ -35,19 +35,19 @@ small{color:#666}a{color:var(--deep)}.warn{background:#fff3cd;border:1px solid #
 <button class="ghost" id="logoutBtn" style="display:none" onclick="logout()">Logout</button></header>
 <main>
 <div class="card" id="loginCard" style="max-width:440px;margin:40px auto"><h2>Admin Login</h2>
-<p><small>Sirf Vivek ke liye — vianjali.co@gmail.com. Bina login koi order nahi dekh sakta.</small></p>
+<p><small>For the Vianjali admin only — vianjali.co@gmail.com. Orders cannot be viewed without signing in.</small></p>
 <input id="email" type="email" value="vianjali.co@gmail.com" style="width:100%;margin:6px 0">
 <input id="pass" type="password" placeholder="Password" style="width:100%;margin:6px 0" onkeydown="if(event.key==='Enter')login()">
-<button onclick="login()" style="width:100%">Login karo</button><p id="err" class="err"></p></div>
+<button onclick="login()" style="width:100%">Sign in</button><p id="err" class="err"></p></div>
 
 <div id="panel" style="display:none">
-<div class="card warn" id="sqlWarn" style="display:none"><b>Ek SQL chalana baki hai.</b>
-<span id="sqlWarnText">orders-upgrade.sql Supabase SQL Editor me Run karo — isse order save hona, payment/courier/tracking fields aur naye status chalu honge.</span></div>
+<div class="card warn" id="sqlWarn" style="display:none"><b>One database update is still pending.</b>
+<span id="sqlWarnText">Run orders-upgrade.sql in the Supabase SQL Editor to enable order saving, payment, courier and tracking fields, and the new order statuses.</span></div>
 <div class="stats" id="stats"></div>
 <div class="card toolbar">
-<input type="search" id="q" placeholder="Search: naam, phone, order ID, pincode…" oninput="render()">
-<select id="filter" onchange="render()"><option value="">Sab status</option></select>
-<select id="payFilter" onchange="render()"><option value="">Sab payment</option><option value="paid">Paid</option><option value="unpaid">Unpaid / COD pending</option></select>
+<input type="search" id="q" placeholder="Search by name, phone, order ID or PIN code…" oninput="render()">
+<select id="filter" onchange="render()"><option value="">All statuses</option></select>
+<select id="payFilter" onchange="render()"><option value="">All payments</option><option value="paid">Paid</option><option value="unpaid">Unpaid / COD pending</option></select>
 </div>
 <div id="list"></div>
 <div id="detail"></div>
@@ -66,15 +66,15 @@ async function login(){
  const r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},
  body:JSON.stringify({email:document.getElementById("email").value.trim(),password:document.getElementById("pass").value})});
  const d=await r.json().catch(()=>({}));
- if(!r.ok){document.getElementById("err").textContent=d.error_description||d.msg||"Login fail — email/password check karo.";return}
+ if(!r.ok){document.getElementById("err").textContent=d.error_description||d.msg||"Sign-in failed — please check your email and password.";return}
  token=d.access_token;sessionStorage.setItem("vj_token",token);show();load();
 }
 function logout(){token="";sessionStorage.removeItem("vj_token");location.reload()}
 function show(){loginCard.style.display="none";panel.style.display="block";refreshBtn.style.display="";logoutBtn.style.display="";who.textContent="vianjali.co@gmail.com";
- filter.innerHTML='<option value="">Sab status</option>'+STAGES.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("")+'<option value="cancelled">Cancelled</option>';}
+ filter.innerHTML='<option value="">All statuses</option>'+STAGES.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("")+'<option value="cancelled">Cancelled</option>';}
 async function load(){
  const r=await fetch(SB+"/rest/v1/vianjali_orders?select=*&order=created_at.desc",{headers:{apikey:KEY,Authorization:"Bearer "+token}});
- if(!r.ok){list.innerHTML="<div class='card err'>Orders load nahi hue ("+r.status+"). Agar permission denied hai to orders-upgrade.sql chalao (GRANT missing hai).</div>";sqlWarn.style.display="block";return}
+ if(!r.ok){list.innerHTML="<div class='card err'>Orders could not be loaded ("+r.status+"). If access was denied, run orders-upgrade.sql to grant the required permissions.</div>";sqlWarn.style.display="block";return}
  orders=await r.json();
  upgraded=orders.length===0||("payment_status" in orders[0]);
  sqlWarn.style.display=upgraded?"none":"block";
@@ -87,11 +87,11 @@ function stats(){
  const paidRev=live.filter(isPaid).reduce((s,o)=>s+Number(o.total),0);
  const codPending=live.filter(o=>!isPaid(o)).reduce((s,o)=>s+Number(o.total),0);
  const profit=live.reduce((s,o)=>s+(Number(o.subtotal)-costOf(o)),0);
- const cards=[[orders.length,"Total orders"],[inr(rev),"Total revenue"],[c("new"),"Naye / Received"],[c("ready_to_dispatch"),"Ready to Dispatch"],
+ const cards=[[orders.length,"Total orders"],[inr(rev),"Total revenue"],[c("new"),"New / Received"],[c("ready_to_dispatch"),"Ready to Dispatch"],
  [c("shipped")+c("out_for_delivery"),"Shipped / Out"],[c("delivered"),"Delivered"],[c("cancelled"),"Cancelled"],
- [inr(paidRev),"Paid mila"],[inr(codPending),"COD / Unpaid pending"],[inr(profit),"Est. profit*"]];
+ [inr(paidRev),"Payments received"],[inr(codPending),"COD / Unpaid pending"],[inr(profit),"Est. profit*"]];
  document.getElementById("stats").innerHTML=cards.map(x=>`<div class="card stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")
- +'<div class="muted" style="grid-column:1/-1">*Cost price = selling price ka 60% (dealer cost estimate). Asli dealer cost milne par exact hoga.</div>';
+ +'<div class="muted" style="grid-column:1/-1">*Cost price is estimated at 60% of the selling price (dealer cost estimate). It will be exact once the actual dealer cost is added.</div>';
 }
 function filtered(){
  const q=document.getElementById("q").value.toLowerCase(),f=filter.value,pf=payFilter.value;
@@ -110,14 +110,14 @@ function render(){
   <td><span class="badge ${isPaid(o)?"paid":"unpaid"}">${isPaid(o)?"Paid":"Unpaid"}</span></td>
   <td><span class="badge ${o.status}">${stageLabel(o.status)}</span></td>
   <td><small>${new Date(o.created_at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></td></tr>`).join("")
- +"</table>"+(rows.length?"":"<p class='muted'>Koi order nahi mila.</p>")+"</div>";
+ +"</table>"+(rows.length?"":"<p class='muted'>No orders found.</p>")+"</div>";
 }
 function openDetail(id,keep){
  sel=id;const o=orders.find(x=>x.id===id);if(!o)return;
  const idx=STAGES.findIndex(s=>s[0]===o.status);
  const mrpTotal=(o.items||[]).reduce((s,i)=>s+(i.mrp||i.price)*i.qty,0);
  const cost=costOf(o),profit=Number(o.subtotal)-cost;
- const wa="https://wa.me/91"+o.phone+"?text="+encodeURIComponent("Hi "+o.customer_name+", Vianjali order "+o.order_code+" ("+stageLabel(o.status)+") ke baare me update hai.");
+ const wa="https://wa.me/91"+o.phone+"?text="+encodeURIComponent("Hi "+o.customer_name+", Vianjali order "+o.order_code+" ("+stageLabel(o.status)+") status update.");
  const map="https://www.google.com/maps/search/"+encodeURIComponent(o.address+" "+o.pincode);
  detail.innerHTML=`<div class="card" id="detailCard">
  <h2 style="margin:4px 0">${esc(o.order_code)} <span class="badge ${o.status}">${stageLabel(o.status)}</span>
@@ -126,7 +126,7 @@ function openDetail(id,keep){
  <div class="pipe">${STAGES.map((s,i)=>`<span class="${o.status==="cancelled"?"":i<idx?"done":i===idx?"on":""}">${s[1]}</span>`).join("")}</div>
  <div class="grid"><div>
   <h3>Customer</h3><div class="kv">
-  <b>Naam:</b> ${esc(o.customer_name)}<br><b>Phone:</b> ${esc(o.phone)}<br>
+  <b>Name:</b> ${esc(o.customer_name)}<br><b>Phone:</b> ${esc(o.phone)}<br>
   <b>Address:</b> ${esc(o.address)}<br><b>Pincode:</b> ${esc(o.pincode)}
   ${o.gift_message?`<br><b>Gift message:</b> ${esc(o.gift_message)}`:""}</div>
   <p><a href="tel:+91${esc(o.phone)}"><button>📞 Call</button></a>
@@ -140,9 +140,9 @@ function openDetail(id,keep){
   <b>Grand total:</b> ${inr(o.total)}</div>
  </div><div>
   <h3>Payment</h3><div class="kv"><b>Method:</b> ${esc(o.payment_method)}<br>
-  <b>Status:</b> ${isPaid(o)?"Paid ✓":"Unpaid — paisa baki hai"}${o.payment_id?`<br><b>Payment ID:</b> ${esc(o.payment_id)}`:""}</div>
-  <p><button class="gold" onclick="patch('${o.id}',{payment_status:'${isPaid(o)?"unpaid":"paid"}'})">${isPaid(o)?"Unpaid mark karo":"Paid mark karo"}</button></p>
-  <h3>Order manage karo</h3>
+  <b>Status:</b> ${isPaid(o)?"Paid ✓":"Unpaid — payment pending"}${o.payment_id?`<br><b>Payment ID:</b> ${esc(o.payment_id)}`:""}</div>
+  <p><button class="gold" onclick="patch('${o.id}',{payment_status:'${isPaid(o)?"unpaid":"paid"}'})">${isPaid(o)?"Mark as unpaid":"Mark as paid"}</button></p>
+  <h3>Manage order</h3>
   <label class="f">STATUS</label>
   <select id="dStatus" style="width:100%">${STAGES.map(s=>`<option value="${s[0]}" ${s[0]===o.status?"selected":""}>${s[1]}</option>`).join("")}
   <option value="cancelled" ${o.status==="cancelled"?"selected":""}>Cancelled</option></select>
@@ -153,9 +153,9 @@ function openDetail(id,keep){
   <div class="frow"><div><label class="f">EXPECTED DELIVERY DATE</label>
   <input id="dExpected" type="date" value="${esc((o.expected_delivery||"").slice(0,10))}"></div>
   <div><label class="f">DISPATCH DATE</label><input type="text" disabled value="${o.dispatched_at?new Date(o.dispatched_at).toLocaleDateString("en-IN"):"—"}"></div></div>
-  <label class="f">NOTES</label><textarea id="dNotes" rows="2" style="width:100%" placeholder="Customer ne kya bola, packing note…">${esc(o.notes||"")}</textarea>
-  <p><button onclick="saveDetail('${o.id}')">Save karo</button> <span id="dMsg"></span></p>
-  <p class="muted">Ship karne se pehle: status Ready to Dispatch → courier + tracking daalo → Shipped karo, customer ko WhatsApp se tracking bhejo.</p>
+  <label class="f">NOTES</label><textarea id="dNotes" rows="2" style="width:100%" placeholder="Customer notes, packing notes…">${esc(o.notes||"")}</textarea>
+  <p><button onclick="saveDetail('${o.id}')">Save changes</button> <span id="dMsg"></span></p>
+  <p class="muted">Before shipping: set the status to Ready to Dispatch, add the courier and tracking ID, then mark it Shipped and send the tracking details to the customer on WhatsApp.</p>
  </div></div></div>`;
  if(!keep)detailCard.scrollIntoView({behavior:"smooth"});
 }
@@ -164,8 +164,8 @@ async function patch(id,body){
   headers:{apikey:KEY,Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},
   body:JSON.stringify(body)});
  if(!r.ok){const t=await r.text();
-  alert("Save nahi hua ("+r.status+"). "+(/column|payment_status|courier|tracking|expected|notes|check/i.test(t)
-   ?"Pehle orders-upgrade.sql Supabase me chalao, phir ye fields save honge.":"Permission ke liye orders-upgrade.sql chalao."));
+  alert("Changes could not be saved ("+r.status+"). "+(/column|payment_status|courier|tracking|expected|notes|check/i.test(t)
+   ?"Run orders-upgrade.sql in Supabase first, then these fields can be saved.":"Run orders-upgrade.sql to grant the required permissions."));
   sqlWarn.style.display="block";return false}
  await load();return true;
 }
@@ -175,8 +175,8 @@ async function saveDetail(id){
   expected_delivery:dExpected.value||null,notes:dNotes.value.trim()||null};
  if(st==="shipped"&&o.status!=="shipped")body.dispatched_at=new Date().toISOString();
  if(st==="delivered"&&o.status!=="delivered")body.delivered_at=new Date().toISOString();
- dMsg.textContent="Save ho raha hai…";
- if(await patch(id,body))dMsg.innerHTML="<span class='ok'>Save ho gaya ✓</span>";
+ dMsg.textContent="Saving…";
+ if(await patch(id,body))dMsg.innerHTML="<span class='ok'>Saved ✓</span>";
 }
 if(token){show();load()}
 </script></body></html>
