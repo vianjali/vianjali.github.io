@@ -412,7 +412,7 @@ function payNote(){
  const v=document.querySelector('input[name="pay"]:checked').value;
  document.getElementById("upiNote").style.display=v==="UPI"?"block":"none";
 }
-function placeOrder(e){
+async function placeOrder(e){
  e.preventDefault();
  const name=document.getElementById("coName").value.trim();
  const phone=document.getElementById("coPhone").value.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
@@ -428,6 +428,9 @@ function placeOrder(e){
  const t=totals(),oid="VJ"+Date.now().toString(36).toUpperCase();
  const lines=orderLines();
  const msg=`Hi Vianjali, naya order!\nOrder ID: ${oid}\n${lines}\nSubtotal: ${inr(t.sub)}\nDelivery: ${t.del===0?"FREE":inr(t.del)}\nTotal: ${inr(t.grand)}\nPayment: ${pay}${pay==="UPI"?" (UPI details bhej dijiye)":""}\nNaam: ${name}\nPhone: ${phone}\nAddress: ${addr} - ${pin}${gift?`\nGift message: ${gift}`:""}`;
+ const items=Object.entries(cart).map(([id,q])=>{const p=byId(id);return{id,name:p.name,price:p.price,qty:q}});
+ let saved=false;
+ try{const r=await fetch("https://ycvgczawvijzedcglcog.supabase.co/rest/v1/vianjali_orders",{method:"POST",headers:{apikey:"sb_publishable_58NqA-Ie5r2pL-iOKhK36Q_ypSW09IC",Authorization:"Bearer sb_publishable_58NqA-Ie5r2pL-iOKhK36Q_ypSW09IC","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({order_code:oid,customer_name:name,phone,address:addr,pincode:pin,items,subtotal:t.sub,delivery:t.del,total:t.grand,payment_method:pay,gift_message:gift||null})});saved=r.ok;}catch(ex){}
  try{localStorage.setItem("vianjali_last_order",JSON.stringify({oid,total:t.grand,pay,name,phone,pin,at:new Date().toISOString()}))}catch(ex){}
  cart={};save();updateCounts();renderCart();
  document.getElementById("checkoutModal").classList.remove("open");
@@ -436,7 +439,7 @@ function placeOrder(e){
   <div style="font-size:52px">🕯</div><h3 style="margin:6px 0">Order mil gaya, ${name.split(" ")[0]}!</h3>
   <p style="color:#666;line-height:1.7">Order ID: <b>${oid}</b><br>Total: <b>${inr(t.grand)}</b> · Payment: <b>${pay}</b><br>
   ${pay==="UPI"?"UPI details WhatsApp par milengi.":"Delivery par cash dena hai."}<br>
-  Order confirm karne ke liye neeche button se WhatsApp par details bhej do.</p>
+  ${saved?"Order hamare system me save ho gaya hai.":""} WhatsApp par bhi details bhej do, wahi se jaldi confirm hoga.</p>
   <button class="bigbtn green" onclick="window.open('https://wa.me/${WA}?text=${encodeURIComponent(msg)}','_blank')">WhatsApp par order bhejo</button>
   <button class="bigbtn gold" onclick="closeAll()">Shopping jaari rakho</button>
  </div>`;
