@@ -33,7 +33,7 @@ section{padding:52px 5vw}h2{font-size:clamp(28px,4vw,44px);font-weight:400;color
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(34,48,31,.12);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(34,48,31,.2)}
-.ph{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer}.ph svg{width:100%;height:100%;display:block}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer}.ph svg{width:100%;height:100%;display:block}.ph img.pimg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}.card:hover .ph img.pimg{transform:scale(1.04)}
 .wm{position:absolute;top:10px;left:10px;background:rgba(245,241,232,.92);border-radius:99px;padding:4px 10px 4px 4px;font-size:10px;letter-spacing:2px;display:flex;align-items:center;gap:6px;z-index:2}.wm img{width:20px;height:20px;border-radius:50%}
 .badge{position:absolute;top:10px;right:52px;background:var(--gold);color:#fff;font-size:11px;padding:5px 10px;border-radius:99px;z-index:2}
 .heart{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid #e3d9c4;background:rgba(255,255,255,.94);font-size:17px;color:#b9a888;line-height:1}
@@ -60,7 +60,7 @@ footer{background:var(--deep);color:var(--cream);text-align:center;padding:44px 
 .drawer .foot{padding:16px 20px;border-top:1px solid #e3d9c4;background:#fff}
 .x{margin-left:auto;border:0;background:none;font-size:24px;color:var(--deep)}
 .citem{display:flex;gap:12px;background:#fff;border-radius:14px;padding:10px;margin-bottom:12px}
-.citem .thumb{width:64px;height:80px;border-radius:10px;overflow:hidden;flex:0 0 64px}.citem .thumb svg{width:100%;height:100%}
+.citem .thumb{width:64px;height:80px;border-radius:10px;overflow:hidden;flex:0 0 64px}.citem .thumb svg{width:100%;height:100%}.citem .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .citem h4{margin:2px 0;font-size:15px;font-weight:400}.citem .p{color:var(--deep)}
 .qty{display:inline-flex;align-items:center;gap:10px;border:1px solid #d8cba6;border-radius:99px;padding:2px 8px;margin-top:6px}
 .qty button{border:0;background:none;font-size:17px;color:var(--deep);padding:2px 4px}
@@ -264,6 +264,11 @@ function visual(p){
   +flame(109,218,.75)+flame(200,188,.8)+flame(291,218,.75);
  }
  return `<svg viewBox="0 0 400 500" role="img" aria-label="${p.name}">${bg}${body}</svg>`;
+}
+
+/* ---- realistic product photos with VIANJALI logo branding ---- */
+function visual(p){
+ return `<img class="pimg" src="assets/img/products/${p.id}.jpg" alt="${p.name} \u2014 VIANJALI" loading="lazy">`;
 }
 
 /* ---- shop grid ---- */
