@@ -94,7 +94,7 @@ footer{background:var(--deep);color:var(--cream);text-align:center;padding:44px 
  .bottomnav .ic{display:block;font-size:19px}
  .bottomnav .n{position:absolute;top:3px;right:calc(50% - 24px);background:var(--gold);color:#fff;border-radius:99px;font-size:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center}
 }
-</style></head><body>
+</style><script src="https://checkout.razorpay.com/v1/checkout.js"></script></head><body>
 <header><img class="logo" src="assets/img/logo-small.jpg" alt="Vianjali logo"><div class="brand"><b>VIANJALI</b><small>LIFESTYLE • WELLNESS • HOME</small></div>
 <nav><a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/vianjali_co/" target="_blank" rel="noopener">Instagram</a>
 <button class="iconbtn" onclick="showWishlist()" aria-label="Wishlist">♡<span class="n" id="wishCount">0</span></button>
@@ -385,6 +385,7 @@ function quickView(id){
 }
 
 /* ---- checkout ---- */
+window.__SB_KEY__="sb_publishable_58NqA-Ie5r2pL-iOKhK36Q_ypSW09IC";
 function openCheckout(){
  if(!cartQty())return;
  closeAll();
@@ -399,8 +400,9 @@ function openCheckout(){
   <div class="field"><label>PINCODE *</label><input id="coPin" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit pincode"></div>
   <div class="field"><label>PAYMENT</label><div class="pay">
    <label><input type="radio" name="pay" value="COD" checked onchange="payNote()"> 💵 Cash on Delivery</label>
-   <label><input type="radio" name="pay" value="UPI" onchange="payNote()"> 📱 UPI</label>
-  </div><div class="note" id="upiNote">UPI details WhatsApp par milengi — order place karke WhatsApp par bhej do, wahi se UPI ID milegi.</div></div>
+   <label><input type="radio" name="pay" value="Razorpay" onchange="payNote()"> 💳 Online — UPI / Card / Netbanking</label>
+   <label><input type="radio" name="pay" value="UPI-QR" onchange="payNote()"> 📱 UPI QR</label>
+  </div><div class="note" id="upiNote" style="display:none"></div></div>
   <div class="field"><label>GIFT MESSAGE (OPTIONAL)</label><input id="coGift" placeholder="Gift hai to message likho"></div>
   <div class="err" id="coErr"></div>
   <button class="bigbtn" type="submit">Order place karo · ${inr(t.grand)}</button>
@@ -408,9 +410,42 @@ function openCheckout(){
  document.getElementById("checkoutModal").classList.add("open");
  document.getElementById("coForm").addEventListener("submit",placeOrder);
 }
+/* ---- payment config ---- */
+/* Razorpay: Vivek apna Razorpay Key ID yahan daale (dashboard.razorpay.com > Settings > API Keys).
+   Key ID public hoti hai, secret kabhi yahan mat daalna. Jab tak key nahi hai, online payment
+   COD/UPI-WhatsApp par fallback hoga — fake payment kabhi nahi dikhega. */
+const RAZORPAY_KEY_ID="RAZORPAY_KEY_ID"; /* <-- REPLACE: rzp_live_... ya rzp_test_... */
+const UPI_QR_IMAGE=""; /* <-- Vivek ka UPI QR image path yahan, jaise assets/img/upi-qr.png */
+const UPI_ID=""; /* <-- optional UPI ID, jaise vianjali@okhdfcbank */
 function payNote(){
  const v=document.querySelector('input[name="pay"]:checked').value;
- document.getElementById("upiNote").style.display=v==="UPI"?"block":"none";
+ const n=document.getElementById("upiNote");
+ if(v==="Razorpay"){n.style.display="block";n.textContent=RAZORPAY_KEY_ID.startsWith("rzp_")
+   ?"Secure online payment — UPI, card, netbanking, wallet sab chalega (Razorpay)."
+   :"Online payment jald aa raha hai — abhi order COD par confirm hoga, ya UPI details WhatsApp par milengi.";}
+ else if(v==="UPI-QR"){n.style.display="block";n.innerHTML=UPI_QR_IMAGE
+   ?'QR scan karke payment karo, phir order place karo.<br><img src="'+UPI_QR_IMAGE+'" alt="UPI QR" style="max-width:220px;margin-top:8px">'
+   :"UPI QR jald aa raha hai — UPI details WhatsApp par milengi, order place karke WhatsApp par bhej do.";}
+ else n.style.display="none";
+}
+function razorpayPay(amount,oid,name,phone){
+ return new Promise(resolve=>{
+  if(!RAZORPAY_KEY_ID.startsWith("rzp_")||typeof Razorpay==="undefined")return resolve(null);
+  const rz=new Razorpay({key:RAZORPAY_KEY_ID,amount:Math.round(amount*100),currency:"INR",
+   name:"Vianjali Lifestyle Co.",description:"Order "+oid,theme:{color:"#243324"},
+   prefill:{name,contact:phone},
+   handler:r=>resolve(r.razorpay_payment_id||null),
+   modal:{ondismiss:()=>resolve("dismissed")}});
+  rz.on("payment.failed",()=>resolve("failed"));rz.open();
+ });
+}
+async function saveOrder(payload){
+ const url="https://ycvgczawvijzedcglcog.supabase.co/rest/v1/vianjali_orders";
+ const key=document.querySelector('meta[name="sb-key"]')?.content||window.__SB_KEY__;
+ const post=b=>fetch(url,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(b)});
+ try{let r=await post(payload);
+  if(!r.ok){const base={...payload};delete base.payment_status;delete base.payment_id;r=await post(base);}
+  return r.ok;}catch(ex){return false}
 }
 async function placeOrder(e){
  e.preventDefault();
@@ -427,18 +462,25 @@ async function placeOrder(e){
  if(!/^\d{6}$/.test(pin))return err.textContent="Sahi 6-digit pincode likho.";
  const t=totals(),oid="VJ"+Date.now().toString(36).toUpperCase();
  const lines=orderLines();
- const msg=`Hi Vianjali, naya order!\nOrder ID: ${oid}\n${lines}\nSubtotal: ${inr(t.sub)}\nDelivery: ${t.del===0?"FREE":inr(t.del)}\nTotal: ${inr(t.grand)}\nPayment: ${pay}${pay==="UPI"?" (UPI details bhej dijiye)":""}\nNaam: ${name}\nPhone: ${phone}\nAddress: ${addr} - ${pin}${gift?`\nGift message: ${gift}`:""}`;
- const items=Object.entries(cart).map(([id,q])=>{const p=byId(id);return{id,name:p.name,price:p.price,qty:q}});
- let saved=false;
- try{const r=await fetch("https://ycvgczawvijzedcglcog.supabase.co/rest/v1/vianjali_orders",{method:"POST",headers:{apikey:"sb_publishable_58NqA-Ie5r2pL-iOKhK36Q_ypSW09IC",Authorization:"Bearer sb_publishable_58NqA-Ie5r2pL-iOKhK36Q_ypSW09IC","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({order_code:oid,customer_name:name,phone,address:addr,pincode:pin,items,subtotal:t.sub,delivery:t.del,total:t.grand,payment_method:pay,gift_message:gift||null})});saved=r.ok;}catch(ex){}
+ const msg=`Hi Vianjali, naya order!\nOrder ID: ${oid}\n${lines}\nSubtotal: ${inr(t.sub)}\nDelivery: ${t.del===0?"FREE":inr(t.del)}\nTotal: ${inr(t.grand)}\nPayment: ${pay}${pay==="UPI-QR"?" (UPI details bhej dijiye)":""}\nNaam: ${name}\nPhone: ${phone}\nAddress: ${addr} - ${pin}${gift?`\nGift message: ${gift}`:""}`;
+ const items=Object.entries(cart).map(([id,q])=>{const p=byId(id);return{id,name:p.name,price:p.price,mrp:p.mrp,qty:q}});
+ let payStatus="unpaid",payId=null,payLabel=pay;
+ if(pay==="Razorpay"){
+   const res=await razorpayPay(t.grand,oid,name,phone);
+   if(res&&res!=="dismissed"&&res!=="failed"){payStatus="paid";payId=res;payLabel="Razorpay (Paid)";}
+   else if(res==="failed"){err.textContent="Payment fail ho gaya. Dobara try karo ya COD choose karo.";return;}
+   else{payLabel="COD (online payment pending)";}
+ }
+ const payload={order_code:oid,customer_name:name,phone,address:addr,pincode:pin,items,subtotal:t.sub,delivery:t.del,total:t.grand,payment_method:payLabel,payment_status:payStatus,payment_id:payId,gift_message:gift||null};
+ const saved=await saveOrder(payload);
  try{localStorage.setItem("vianjali_last_order",JSON.stringify({oid,total:t.grand,pay,name,phone,pin,at:new Date().toISOString()}))}catch(ex){}
  cart={};save();updateCounts();renderCart();
  document.getElementById("checkoutModal").classList.remove("open");
  document.getElementById("confirmSheet").innerHTML=`
  <div style="text-align:center;padding:10px 0">
   <div style="font-size:52px">🕯</div><h3 style="margin:6px 0">Order mil gaya, ${name.split(" ")[0]}!</h3>
-  <p style="color:#666;line-height:1.7">Order ID: <b>${oid}</b><br>Total: <b>${inr(t.grand)}</b> · Payment: <b>${pay}</b><br>
-  ${pay==="UPI"?"UPI details WhatsApp par milengi.":"Delivery par cash dena hai."}<br>
+  <p style="color:#666;line-height:1.7">Order ID: <b>${oid}</b><br>Total: <b>${inr(t.grand)}</b> · Payment: <b>${payLabel}</b><br>
+  ${payStatus==="paid"?"Payment mil gaya ✓":pay==="UPI-QR"?"UPI details WhatsApp par milengi.":"Delivery par cash dena hai."}<br>
   ${saved?"Order hamare system me save ho gaya hai.":""} WhatsApp par bhi details bhej do, wahi se jaldi confirm hoga.</p>
   <button class="bigbtn green" onclick="window.open('https://wa.me/${WA}?text=${encodeURIComponent(msg)}','_blank')">WhatsApp par order bhejo</button>
   <button class="bigbtn gold" onclick="closeAll()">Shopping jaari rakho</button>

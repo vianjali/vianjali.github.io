@@ -1,70 +1,182 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vianjali Orders — Admin</title><link rel="icon" href="assets/img/logo-small.jpg">
+<title>Vianjali Orders — Admin Panel</title><link rel="icon" href="assets/img/logo-small.jpg">
 <style>
-body{font-family:Georgia,serif;background:#f5f1e8;color:#243324;margin:0}
-header{background:#243324;color:#f5f1e8;padding:16px 20px;display:flex;align-items:center;gap:12px}
-header img{width:44px;height:44px;border-radius:50%}header h1{font-size:20px;margin:0;letter-spacing:2px}
-header small{color:#c9a86a;letter-spacing:3px}main{max-width:1000px;margin:20px auto;padding:0 16px}
-.card{background:#fff;border:1px solid #e2d9c8;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-input,select,button{font:inherit;padding:10px;border-radius:10px;border:1px solid #cbbf9f}
-button{background:#243324;color:#f5f1e8;cursor:pointer;border:0}button.gold{background:#c9a86a;color:#243324}
-.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1;min-width:140px;text-align:center}
-.stat b{font-size:26px;display:block}.badge{padding:2px 10px;border-radius:20px;background:#e8e2d2;font-size:13px}
-.new{background:#ffe9a8}.confirmed{background:#cfe8cf}.shipped{background:#cfe0f5}.delivered{background:#bfe3bf}.cancelled{background:#f3caca}
-small{color:#666} a{color:#243324}
+:root{--deep:#243324;--sage:#6b7a5a;--gold:#c9a86a;--cream:#f5f1e8;--line:#e2d9c8}
+*{box-sizing:border-box}body{font-family:Georgia,serif;background:var(--cream);color:var(--deep);margin:0}
+header{background:var(--deep);color:var(--cream);padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:46px;height:46px;border-radius:50%}header h1{font-size:20px;margin:0;letter-spacing:2px}
+header small{color:var(--gold);letter-spacing:3px}header .sp{flex:1}
+main{max-width:1180px;margin:18px auto;padding:0 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+input,select,textarea,button{font:inherit;padding:9px 11px;border-radius:10px;border:1px solid #cbbf9f;background:#fff}
+button{background:var(--deep);color:var(--cream);cursor:pointer;border:0}button.gold{background:var(--gold);color:var(--deep)}
+button.green{background:#25d366;color:#fff}button.ghost{background:#fff;color:var(--deep);border:1px solid #cbbf9f}
+button:disabled{opacity:.5}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{text-align:center;margin:0;padding:14px 6px}.stat b{font-size:24px;display:block}.stat span{font-size:13px;color:#666}
+.badge{padding:2px 10px;border-radius:20px;background:#e8e2d2;font-size:12.5px;white-space:nowrap}
+.new{background:#ffe9a8}.confirmed{background:#d9ecd2}.ready_to_dispatch{background:#ffe1b8}.shipped{background:#cfe0f5}
+.out_for_delivery{background:#e3d4f5}.delivered{background:#bfe3bf}.cancelled{background:#f3caca}
+.paid{background:#bfe3bf}.unpaid{background:#f3caca}.refunded{background:#ddd}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar input[type=search]{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover{background:#faf6ec}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.kv{font-size:14.5px;line-height:1.75}.kv b{color:#555;font-weight:normal}
+.pipe{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}.pipe span{flex:1;min-width:92px;text-align:center;font-size:11.5px;padding:7px 2px;border-radius:8px;background:#eee7d6;color:#888}
+.pipe span.on{background:var(--deep);color:var(--cream)}.pipe span.done{background:var(--sage);color:#fff}
+label.f{display:block;font-size:12px;letter-spacing:1px;color:#777;margin:10px 0 4px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.frow input,.frow select{width:100%}
+small{color:#666}a{color:var(--deep)}.warn{background:#fff3cd;border:1px solid #e6c96a}
+.err{color:#b00}.ok{color:#2e7d32}.muted{color:#777;font-size:13px}
 </style></head><body>
-<header><img src="assets/img/logo-small.jpg" alt="Vianjali"><div><h1>VIANJALI ORDERS</h1><small>LIFESTYLE • WELLNESS • HOME</small></div></header>
+<header><img src="assets/img/logo-small.jpg" alt="Vianjali"><div><h1>VIANJALI ORDERS</h1><small>LIFESTYLE • WELLNESS • HOME</small></div>
+<div class="sp"></div><span id="who" class="muted" style="color:#c9a86a"></span>
+<button class="gold" id="refreshBtn" style="display:none" onclick="load()">↻ Refresh</button>
+<button class="ghost" id="logoutBtn" style="display:none" onclick="logout()">Logout</button></header>
 <main>
-<div class="card" id="loginCard"><h2>Admin Login</h2>
-<p><small>Supabase Auth login — sirf Vivek ke liye (vianjali.co@gmail.com).</small></p>
-<input id="email" type="email" value="vianjali.co@gmail.com" style="width:100%;box-sizing:border-box;margin:6px 0">
-<input id="pass" type="password" placeholder="Password" style="width:100%;box-sizing:border-box;margin:6px 0">
-<button onclick="login()" style="width:100%">Login karo</button><p id="err" style="color:#b00"></p></div>
+<div class="card" id="loginCard" style="max-width:440px;margin:40px auto"><h2>Admin Login</h2>
+<p><small>Sirf Vivek ke liye — vianjali.co@gmail.com. Bina login koi order nahi dekh sakta.</small></p>
+<input id="email" type="email" value="vianjali.co@gmail.com" style="width:100%;margin:6px 0">
+<input id="pass" type="password" placeholder="Password" style="width:100%;margin:6px 0" onkeydown="if(event.key==='Enter')login()">
+<button onclick="login()" style="width:100%">Login karo</button><p id="err" class="err"></p></div>
+
 <div id="panel" style="display:none">
-<div class="stats">
-<div class="card stat"><b id="sTotal">0</b>Total orders</div>
-<div class="card stat"><b id="sNew">0</b>Naye orders</div>
-<div class="card stat"><b id="sRev">₹0</b>Total sales</div>
+<div class="card warn" id="sqlWarn" style="display:none"><b>Ek SQL chalana baki hai.</b>
+<span id="sqlWarnText">orders-upgrade.sql Supabase SQL Editor me Run karo — isse order save hona, payment/courier/tracking fields aur naye status chalu honge.</span></div>
+<div class="stats" id="stats"></div>
+<div class="card toolbar">
+<input type="search" id="q" placeholder="Search: naam, phone, order ID, pincode…" oninput="render()">
+<select id="filter" onchange="render()"><option value="">Sab status</option></select>
+<select id="payFilter" onchange="render()"><option value="">Sab payment</option><option value="paid">Paid</option><option value="unpaid">Unpaid / COD pending</option></select>
 </div>
-<p><button class="gold" onclick="load()">↻ Refresh</button> <button onclick="logout()">Logout</button>
-<select id="filter" onchange="render()"><option value="">Sab status</option><option>new</option><option>confirmed</option><option>shipped</option><option>delivered</option><option>cancelled</option></select></p>
-<div id="list"></div></div>
+<div id="list"></div>
+<div id="detail"></div>
+</div>
 </main>
 <script>
-const SB="https://ycvgczawvijzedcglcog.supabase.co",KEY="sb_publishable_58NqA-Ie5r2pL-iOKhK36Q_ypSW09IC";let token=sessionStorage.getItem("vj_token")||"",orders=[];
-const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+const SB="https://ycvgczawvijzedcglcog.supabase.co",KEY="sb_publishable_58NqA-Ie5r2pL-iOKhK36Q_ypSW09IC";
+let token=sessionStorage.getItem("vj_token")||"",orders=[],sel=null,upgraded=true;
+const inr=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STAGES=[["new","Order Received"],["confirmed","Confirmed"],["ready_to_dispatch","Ready to Dispatch"],["shipped","Shipped"],["out_for_delivery","Out for Delivery"],["delivered","Delivered"]];
+const stageLabel=s=>s==="cancelled"?"Cancelled":(STAGES.find(x=>x[0]===s)||[s,s])[1];
+const isPaid=o=>(o.payment_status||"unpaid")==="paid";
+const costOf=o=>(o.items||[]).reduce((s,i)=>s+Math.round(i.price*0.6)*i.qty,0);
 async function login(){
  const r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},
- body:JSON.stringify({email:document.getElementById("email").value,password:document.getElementById("pass").value})});
- const d=await r.json();
- if(!r.ok){document.getElementById("err").textContent=d.error_description||d.msg||"Login fail — pehle Supabase me admin user banao.";return}
+ body:JSON.stringify({email:document.getElementById("email").value.trim(),password:document.getElementById("pass").value})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok){document.getElementById("err").textContent=d.error_description||d.msg||"Login fail — email/password check karo.";return}
  token=d.access_token;sessionStorage.setItem("vj_token",token);show();load();
 }
 function logout(){token="";sessionStorage.removeItem("vj_token");location.reload()}
-function show(){document.getElementById("loginCard").style.display="none";document.getElementById("panel").style.display="block"}
+function show(){loginCard.style.display="none";panel.style.display="block";refreshBtn.style.display="";logoutBtn.style.display="";who.textContent="vianjali.co@gmail.com";
+ filter.innerHTML='<option value="">Sab status</option>'+STAGES.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("")+'<option value="cancelled">Cancelled</option>';}
 async function load(){
  const r=await fetch(SB+"/rest/v1/vianjali_orders?select=*&order=created_at.desc",{headers:{apikey:KEY,Authorization:"Bearer "+token}});
- if(!r.ok){document.getElementById("list").innerHTML="<div class='card'>Orders load nahi hue ("+r.status+"). Table bani hai? orders-setup.sql chalao.</div>";return}
- orders=await r.json();render();
+ if(!r.ok){list.innerHTML="<div class='card err'>Orders load nahi hue ("+r.status+"). Agar permission denied hai to orders-upgrade.sql chalao (GRANT missing hai).</div>";sqlWarn.style.display="block";return}
+ orders=await r.json();
+ upgraded=orders.length===0||("payment_status" in orders[0]);
+ sqlWarn.style.display=upgraded?"none":"block";
+ render();if(sel)openDetail(sel,true);
+}
+function stats(){
+ const live=orders.filter(o=>o.status!=="cancelled");
+ const c=s=>orders.filter(o=>o.status===s).length;
+ const rev=live.reduce((s,o)=>s+Number(o.total),0);
+ const paidRev=live.filter(isPaid).reduce((s,o)=>s+Number(o.total),0);
+ const codPending=live.filter(o=>!isPaid(o)).reduce((s,o)=>s+Number(o.total),0);
+ const profit=live.reduce((s,o)=>s+(Number(o.subtotal)-costOf(o)),0);
+ const cards=[[orders.length,"Total orders"],[inr(rev),"Total revenue"],[c("new"),"Naye / Received"],[c("ready_to_dispatch"),"Ready to Dispatch"],
+ [c("shipped")+c("out_for_delivery"),"Shipped / Out"],[c("delivered"),"Delivered"],[c("cancelled"),"Cancelled"],
+ [inr(paidRev),"Paid mila"],[inr(codPending),"COD / Unpaid pending"],[inr(profit),"Est. profit*"]];
+ document.getElementById("stats").innerHTML=cards.map(x=>`<div class="card stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")
+ +'<div class="muted" style="grid-column:1/-1">*Cost price = selling price ka 60% (dealer cost estimate). Asli dealer cost milne par exact hoga.</div>';
+}
+function filtered(){
+ const q=document.getElementById("q").value.toLowerCase(),f=filter.value,pf=payFilter.value;
+ return orders.filter(o=>(!f||o.status===f)&&(!pf||(pf==="paid"?isPaid(o):!isPaid(o)))
+  &&(!q||[o.order_code,o.customer_name,o.phone,o.pincode,o.address].join(" ").toLowerCase().includes(q)));
 }
 function render(){
- const f=document.getElementById("filter").value;
- document.getElementById("sTotal").textContent=orders.length;
- document.getElementById("sNew").textContent=orders.filter(o=>o.status==="new").length;
- document.getElementById("sRev").textContent=inr(orders.filter(o=>o.status!=="cancelled").reduce((s,o)=>s+Number(o.total),0));
- document.getElementById("list").innerHTML=orders.filter(o=>!f||o.status===f).map(o=>`
- <div class="card"><b>${o.order_code}</b> <span class="badge ${o.status}">${o.status}</span>
- <small>${new Date(o.created_at).toLocaleString("en-IN")}</small>
- <p><b>${o.customer_name}</b> · ${o.phone}<br>${o.address} - ${o.pincode}</p>
- <p>${(o.items||[]).map(i=>`${i.name} × ${i.qty} — ${inr(i.price*i.qty)}`).join("<br>")}</p>
- <p>Subtotal ${inr(o.subtotal)} · Delivery ${inr(o.delivery)} · <b>Total ${inr(o.total)}</b> · ${o.payment_method}${o.gift_message?`<br>Gift: ${o.gift_message}`:""}</p>
- <select onchange="setStatus('${o.id}',this.value)">${["new","confirmed","shipped","delivered","cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
- <a href="https://wa.me/91${o.phone}?text=${encodeURIComponent("Hi "+o.customer_name+", Vianjali order "+o.order_code+" ke baare me baat karni thi.")}" target="_blank"><button class="gold">WhatsApp customer</button></a>
- </div>`).join("")||"<div class='card'>Abhi koi order nahi.</div>";
+ stats();
+ const rows=filtered();
+ list.innerHTML=`<div class="card" style="overflow-x:auto"><table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th></tr>`
+ +rows.map(o=>`<tr class="row" onclick="openDetail('${o.id}')">
+  <td><b>${esc(o.order_code)}</b></td>
+  <td>${esc(o.customer_name)}<br><small>${esc(o.phone)} · ${esc(o.pincode)}</small></td>
+  <td>${(o.items||[]).map(i=>esc(i.name)+" × "+i.qty).join("<br>")}</td>
+  <td><b>${inr(o.total)}</b><br><small>${esc(o.payment_method)}</small></td>
+  <td><span class="badge ${isPaid(o)?"paid":"unpaid"}">${isPaid(o)?"Paid":"Unpaid"}</span></td>
+  <td><span class="badge ${o.status}">${stageLabel(o.status)}</span></td>
+  <td><small>${new Date(o.created_at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></td></tr>`).join("")
+ +"</table>"+(rows.length?"":"<p class='muted'>Koi order nahi mila.</p>")+"</div>";
 }
-async function setStatus(id,status){
- await fetch(SB+"/rest/v1/vianjali_orders?id=eq."+id,{method:"PATCH",headers:{apikey:KEY,Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({status})});
- load();
+function openDetail(id,keep){
+ sel=id;const o=orders.find(x=>x.id===id);if(!o)return;
+ const idx=STAGES.findIndex(s=>s[0]===o.status);
+ const mrpTotal=(o.items||[]).reduce((s,i)=>s+(i.mrp||i.price)*i.qty,0);
+ const cost=costOf(o),profit=Number(o.subtotal)-cost;
+ const wa="https://wa.me/91"+o.phone+"?text="+encodeURIComponent("Hi "+o.customer_name+", Vianjali order "+o.order_code+" ("+stageLabel(o.status)+") ke baare me update hai.");
+ const map="https://www.google.com/maps/search/"+encodeURIComponent(o.address+" "+o.pincode);
+ detail.innerHTML=`<div class="card" id="detailCard">
+ <h2 style="margin:4px 0">${esc(o.order_code)} <span class="badge ${o.status}">${stageLabel(o.status)}</span>
+ <span class="badge ${isPaid(o)?"paid":"unpaid"}">${isPaid(o)?"Paid":"Unpaid"}</span></h2>
+ <small>Order time: ${new Date(o.created_at).toLocaleString("en-IN")}</small>
+ <div class="pipe">${STAGES.map((s,i)=>`<span class="${o.status==="cancelled"?"":i<idx?"done":i===idx?"on":""}">${s[1]}</span>`).join("")}</div>
+ <div class="grid"><div>
+  <h3>Customer</h3><div class="kv">
+  <b>Naam:</b> ${esc(o.customer_name)}<br><b>Phone:</b> ${esc(o.phone)}<br>
+  <b>Address:</b> ${esc(o.address)}<br><b>Pincode:</b> ${esc(o.pincode)}
+  ${o.gift_message?`<br><b>Gift message:</b> ${esc(o.gift_message)}`:""}</div>
+  <p><a href="tel:+91${esc(o.phone)}"><button>📞 Call</button></a>
+  <a href="${wa}" target="_blank"><button class="green">WhatsApp</button></a>
+  <a href="${map}" target="_blank"><button class="gold">📍 Location / Map</button></a></p>
+  <h3>Items</h3><table><tr><th>Product</th><th>Qty</th><th>Selling</th><th>MRP</th><th>Cost*</th></tr>
+  ${(o.items||[]).map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${inr(i.price*i.qty)}</td><td>${inr((i.mrp||i.price)*i.qty)}</td><td>${inr(Math.round(i.price*0.6)*i.qty)}</td></tr>`).join("")}</table>
+  <div class="kv"><b>MRP total:</b> ${inr(mrpTotal)} · <b>Subtotal:</b> ${inr(o.subtotal)}<br>
+  <b>Delivery charge:</b> ${Number(o.delivery)===0?"FREE":inr(o.delivery)}<br>
+  <b>Cost total (estimate):</b> ${inr(cost)}<br><b>Profit (estimate):</b> <span class="ok">${inr(profit)}</span><br>
+  <b>Grand total:</b> ${inr(o.total)}</div>
+ </div><div>
+  <h3>Payment</h3><div class="kv"><b>Method:</b> ${esc(o.payment_method)}<br>
+  <b>Status:</b> ${isPaid(o)?"Paid ✓":"Unpaid — paisa baki hai"}${o.payment_id?`<br><b>Payment ID:</b> ${esc(o.payment_id)}`:""}</div>
+  <p><button class="gold" onclick="patch('${o.id}',{payment_status:'${isPaid(o)?"unpaid":"paid"}'})">${isPaid(o)?"Unpaid mark karo":"Paid mark karo"}</button></p>
+  <h3>Order manage karo</h3>
+  <label class="f">STATUS</label>
+  <select id="dStatus" style="width:100%">${STAGES.map(s=>`<option value="${s[0]}" ${s[0]===o.status?"selected":""}>${s[1]}</option>`).join("")}
+  <option value="cancelled" ${o.status==="cancelled"?"selected":""}>Cancelled</option></select>
+  <div class="frow"><div><label class="f">COURIER PARTNER</label>
+  <input id="dCourier" list="couriers" value="${esc(o.courier||"")}" placeholder="Delhivery / DTDC / India Post…">
+  <datalist id="couriers"><option>Delhivery</option><option>DTDC</option><option>Blue Dart</option><option>India Post</option><option>Shiprocket</option><option>Xpressbees</option><option>Ekart</option></datalist></div>
+  <div><label class="f">TRACKING ID</label><input id="dTracking" value="${esc(o.tracking_id||"")}" placeholder="AWB / tracking no."></div></div>
+  <div class="frow"><div><label class="f">EXPECTED DELIVERY DATE</label>
+  <input id="dExpected" type="date" value="${esc((o.expected_delivery||"").slice(0,10))}"></div>
+  <div><label class="f">DISPATCH DATE</label><input type="text" disabled value="${o.dispatched_at?new Date(o.dispatched_at).toLocaleDateString("en-IN"):"—"}"></div></div>
+  <label class="f">NOTES</label><textarea id="dNotes" rows="2" style="width:100%" placeholder="Customer ne kya bola, packing note…">${esc(o.notes||"")}</textarea>
+  <p><button onclick="saveDetail('${o.id}')">Save karo</button> <span id="dMsg"></span></p>
+  <p class="muted">Ship karne se pehle: status Ready to Dispatch → courier + tracking daalo → Shipped karo, customer ko WhatsApp se tracking bhejo.</p>
+ </div></div></div>`;
+ if(!keep)detailCard.scrollIntoView({behavior:"smooth"});
+}
+async function patch(id,body){
+ const r=await fetch(SB+"/rest/v1/vianjali_orders?id=eq."+id,{method:"PATCH",
+  headers:{apikey:KEY,Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},
+  body:JSON.stringify(body)});
+ if(!r.ok){const t=await r.text();
+  alert("Save nahi hua ("+r.status+"). "+(/column|payment_status|courier|tracking|expected|notes|check/i.test(t)
+   ?"Pehle orders-upgrade.sql Supabase me chalao, phir ye fields save honge.":"Permission ke liye orders-upgrade.sql chalao."));
+  sqlWarn.style.display="block";return false}
+ await load();return true;
+}
+async function saveDetail(id){
+ const o=orders.find(x=>x.id===id),st=dStatus.value;
+ const body={status:st,courier:dCourier.value.trim()||null,tracking_id:dTracking.value.trim()||null,
+  expected_delivery:dExpected.value||null,notes:dNotes.value.trim()||null};
+ if(st==="shipped"&&o.status!=="shipped")body.dispatched_at=new Date().toISOString();
+ if(st==="delivered"&&o.status!=="delivered")body.delivered_at=new Date().toISOString();
+ dMsg.textContent="Save ho raha hai…";
+ if(await patch(id,body))dMsg.innerHTML="<span class='ok'>Save ho gaya ✓</span>";
 }
 if(token){show();load()}
 </script></body></html>
