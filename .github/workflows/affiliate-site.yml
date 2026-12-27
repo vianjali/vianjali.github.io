@@ -1,0 +1,82 @@
+name: Build affiliate site
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write affiliate index, sitemap and robots
+        run: |
+          cat > index.html <<'HTML'
+          <!doctype html>
+          <html lang="en-GB">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Vianjali — Home Decor, Wellness & Gifting Buying Guides</title>
+          <meta name="description" content="Vianjali curates premium home decor, wellness and gifting buying guides for Indian homes. Shop Vianjali own products at products.vianjali.in.">
+          <link rel="canonical" href="https://vianjali.in/">
+          <meta property="og:type" content="website">
+          <meta property="og:title" content="Vianjali — Home Decor, Wellness & Gifting Buying Guides">
+          <meta property="og:description" content="Thoughtful buying guides for calmer, more beautiful homes — home decor, wellness and gifting.">
+          <meta property="og:url" content="https://vianjali.in/">
+          <meta property="og:image" content="https://vianjali.in/og-image.png">
+          <link rel="icon" href="assets/logo.png">
+          <style>
+          :root{--sage:#40513b;--sage2:#718355;--cream:#f7f2e7;--gold:#b9975b;--ink:#2d3329}
+          *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.6}
+          a{color:inherit}header{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:#fffaf0;border-bottom:1px solid #e5d9bd;position:sticky;top:0;z-index:2}
+          .brand{display:flex;gap:12px;align-items:center;text-decoration:none}.brand img{width:48px;height:48px;border-radius:50%}.brand b{letter-spacing:.22em;font-size:22px}.brand small{display:block;letter-spacing:.18em;color:var(--gold);font-size:10px}
+          nav a{margin-left:22px;text-decoration:none;font-size:15px}.hero{background:linear-gradient(135deg,#33422f,#5c704e);color:#fff;padding:84px 6vw 72px}.hero p.kicker{letter-spacing:.28em;color:#e8cf9a;font-size:12px}.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.05;font-weight:400;max-width:820px;margin:14px 0}.hero p{max-width:680px;font-size:19px}
+          .btn{display:inline-block;background:var(--gold);color:#fff!important;padding:13px 26px;border-radius:999px;text-decoration:none;border:0;font-family:inherit}.btn.alt{background:transparent;border:1px solid #e8cf9a;color:#fff!important;margin-left:10px}
+          main{padding:0 6vw 70px}.disclosure{background:#fff;border-left:4px solid var(--gold);padding:16px 20px;margin:-34px auto 44px;max-width:980px;box-shadow:0 12px 35px rgba(64,81,59,.14);font-size:15px}
+          h2{font-size:36px;font-weight:400;color:var(--sage)}section{max-width:1180px;margin:0 auto 58px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}.card{background:#fff;border:1px solid #e7dcc2;border-radius:18px;padding:26px}.card h3{margin-top:0;color:var(--sage);font-size:23px}.tag{letter-spacing:.2em;font-size:11px;color:var(--gold);text-transform:uppercase}.card .btn{margin-top:10px}
+          .own{background:var(--sage);color:#fff;border-radius:24px;padding:42px}.own h2{color:#fff}.own a{color:#e8cf9a}
+          footer{background:#2f3d2c;color:#eee;padding:44px 6vw}footer a{color:#e8cf9a}@media(max-width:700px){nav{display:none}.btn.alt{margin:12px 0 0}}
+          </style>
+          </head>
+          <body>
+          <header><a class="brand" href="/"><img src="assets/logo.png" alt="Vianjali logo"><span><b>VIANJALI</b><small>LIFESTYLE • WELLNESS • HOME</small></span></a><nav><a href="#categories">Categories</a><a href="#guides">Buying guides</a><a href="about-founder.html">About founder</a><a href="https://products.vianjali.in/">Shop Vianjali</a></nav></header>
+          <div class="hero"><p class="kicker">HOME DECOR · WELLNESS · GIFTING</p><h1>Beautiful finds for a calmer home.</h1><p>Vianjali curates premium home decor, everyday wellness and thoughtful gifting ideas for Indian homes — so you can choose well, without endless scrolling.</p><p><a class="btn" href="#guides">Explore buying guides</a><a class="btn alt" href="https://products.vianjali.in/">Shop Vianjali own products</a></p></div>
+          <main>
+          <div class="disclosure"><strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you buy through them, Vianjali may earn a small commission at no extra cost to you. Prices and availability can change, so please check the final details on the retailer site before ordering. Our recommendations are chosen for quality, usefulness and design.</div>
+          <section id="categories"><h2>Shop by category</h2><div class="grid">
+          <article class="card"><p class="tag">Home decor</p><h3>Home decor</h3><p>Vases, lamps, throws and finishing touches that make a room feel warm, layered and finished.</p><a class="btn" href="#guides">View decor guides</a></article>
+          <article class="card"><p class="tag">Wellness</p><h3>Wellness</h3><p>Diffusers, bath rituals and everyday comforts for slower evenings and better rest.</p><a class="btn" href="#guides">View wellness guides</a></article>
+          <article class="card"><p class="tag">Gifting</p><h3>Gifting</h3><p>Ready-to-give hampers and keepsakes for housewarmings, festivals, birthdays and thank-yous.</p><a class="btn" href="#guides">View gifting guides</a></article>
+          </div></section>
+          <section id="guides"><h2>Buying guides</h2><p>Our current shortlists. Affiliate links are being added — check back soon for live retailer prices.</p><div class="grid">
+          <article class="card"><p class="tag">Home decor guide</p><h3>Best ceramic vases for Indian homes</h3><p>What to look for: stable bases, matte finishes, neck width for pampas or fresh stems, and sizes that suit console tables.</p><a class="btn" href="#" rel="sponsored nofollow">Check price</a></article>
+          <article class="card"><p class="tag">Home decor guide</p><h3>Warm table lamps for cosy corners</h3><p>Choose warm light, fabric or rattan shades, and a height that sits just above sofa arm level for a soft evening glow.</p><a class="btn" href="#" rel="sponsored nofollow">Check price</a></article>
+          <article class="card"><p class="tag">Wellness guide</p><h3>Reed diffusers that actually last</h3><p>Look for alcohol-light bases, fibre reeds and 100 ml or more if you want fragrance that carries through a living room.</p><a class="btn" href="#" rel="sponsored nofollow">Check price</a></article>
+          <article class="card"><p class="tag">Wellness guide</p><h3>Bath and body rituals for slow evenings</h3><p>Bath salts, body oils and gentle scrubs — check ingredients, skin type guidance and glass packaging before you buy.</p><a class="btn" href="#" rel="sponsored nofollow">Check price</a></article>
+          <article class="card"><p class="tag">Home decor guide</p><h3>Linen throws and cushion covers</h3><p>Natural fibres breathe better in Indian weather. Check weave, GSM, wash care and true colour in daylight photos.</p><a class="btn" href="#" rel="sponsored nofollow">Check price</a></article>
+          <article class="card"><p class="tag">Gifting guide</p><h3>Premium gift hampers under a budget</h3><p>Pick hampers with a clear contents list, sturdy keepsake boxes and a handwritten note option for a personal finish.</p><a class="btn" href="#" rel="sponsored nofollow">Check price</a></article>
+          </div></section>
+          <section class="own"><h2>Looking for Vianjali own products?</h2><p>Our floral candles, home decor and wellness collection now lives on our dedicated store, with Cash on Delivery and UPI checkout.</p><p><a class="btn" href="https://products.vianjali.in/">Visit products.vianjali.in</a></p></section>
+          </main>
+          <footer><p><strong>VIANJALI</strong> — Lifestyle • Wellness • Home</p><p><a href="about-founder.html">About founder</a> · <a href="https://products.vianjali.in/">Shop Vianjali products</a></p><p>Email: <a href="mailto:admin@vianjali.in">admin@vianjali.in</a> · WhatsApp: <a href="https://wa.me/917808816874">7808816874</a></p><p>© 2026 Vianjali Lifestyle Co. All rights reserved.</p></footer>
+          </body>
+          </html>
+          HTML
+          cat > sitemap.xml <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <url><loc>https://vianjali.in/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+            <url><loc>https://vianjali.in/about-founder.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+          </urlset>
+          XML
+          cat > robots.txt <<'TXT'
+          User-agent: *
+          Allow: /
+          Disallow: /admin.html
+          Sitemap: https://vianjali.in/sitemap.xml
+          TXT
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sitemap.xml robots.txt
+          git diff --cached --quiet || git commit -m "Convert vianjali.in to affiliate site"
+          git push
