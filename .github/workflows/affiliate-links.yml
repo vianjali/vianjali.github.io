@@ -8,49 +8,62 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Replace brand cards with product cards
+      - name: Replace cards with exact product links
         run: |
           python3 - <<'PY'
-          import re, urllib.parse
-          html = open('index.html').read()
-          assert 'cuelinks-verification' in html and 'Affiliate disclosure' in html
+          import re, urllib.parse, urllib.request, html as h
+          page = open('index.html').read()
+          assert 'cuelinks-verification' in page and 'Affiliate disclosure' in page
           def wrap(u):
               return 'https://linksredirect.com/?cid=345718&source=linkkit&url=' + urllib.parse.quote(u, safe='')
+          def fetch(cands, title, img):
+              for u in cands.split('|'):
+                  try:
+                      req = urllib.request.Request(u, headers={'User-Agent':'Mozilla/5.0'})
+                      with urllib.request.urlopen(req, timeout=15) as r:
+                          body = r.read(600000).decode('utf-8','ignore')
+                          final = r.geturl()
+                      mt = re.search(r'property=["\']og:title["\'] content=["\']([^"\']+)', body) or re.search(r'<title>([^<]+)</title>', body)
+                      mi = re.search(r'property=["\']og:image["\'] content=["\']([^"\']+)', body)
+                      t = h.unescape(mt.group(1)).strip() if mt else ''
+                      print(u, '->', final, t[:80])
+                      if t and t.lower() not in ('ajio','nykaa','pepperfry','vijay sales') and urllib.parse.urlparse(final).path not in ('','/'):
+                          return final, t[:90], (h.unescape(mi.group(1)) if mi else img)
+                  except Exception as e:
+                      print(u, 'failed', e)
+              return cands.split('|')[0], title, img
           data = [
-          ('Clothing','Ajio','Everyday kurta','700','https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/search/?text=kurta'),
-          ('Clothing','Ajio','Festive kurta','1,080','https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/search/?text=festive+kurta'),
-          ('Clothing','Ajio','Printed kurta','899','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/search/?text=printed+kurta'),
-          ('Electronics','Vijay Sales','iPhone 17','1,15,490','https://images.unsplash.com/photo-1592750475338-74cb14b21085?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/search?q=iPhone+17'),
-          ('Electronics','Vijay Sales','iPhone 17 pick','92,490','https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/search?q=iPhone+17'),
-          ('Electronics','Vijay Sales','iPhone 16','82,690','https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/search?q=iPhone+16'),
-          ('Home','Pepperfry','Decor accent','749','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/site_product/search?q=home+decor'),
-          ('Home','Pepperfry','Soft furnishing pick','1,129','https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/site_product/search?q=cushion'),
-          ('Home','Pepperfry','Home styling pick','1,399','https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/site_product/search?q=lamp'),
-          ('Beauty','Nykaa','Vitamin C serum','569','https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/search/result/?q=vitamin+c+serum'),
-          ('Beauty','Nykaa','Hyaluronic serum','664','https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/search/result/?q=hyaluronic+serum'),
-          ('Beauty','Nykaa','Niacinamide serum','600','https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/search/result/?q=niacinamide+serum'),
+          ('Clothing','Ajio','Brown kurta','700','https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/p/467271045_brown|https://www.ajio.com/kurta/p/467271045_brown'),
+          ('Clothing','Ajio','Indya white kurta','1,080','https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/p/700891842_white|https://www.ajio.com/indya-kurta/p/700891842_white'),
+          ('Clothing','Ajio','Vishudh multi kurta','899','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/p/701003729_multi|https://www.ajio.com/vishudh-kurta/p/701003729_multi'),
+          ('Electronics','Vijay Sales','Apple iPhone 17 512GB','1,15,490','https://images.unsplash.com/photo-1592750475338-74cb14b21085?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/p/P261218/261222|https://www.vijaysales.com/product/P261218/261222|https://www.vijaysales.com/p/261222'),
+          ('Electronics','Vijay Sales','Apple iPhone 17 256GB','92,490','https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/p/P261218/261224|https://www.vijaysales.com/product/P261218/261224|https://www.vijaysales.com/p/261224'),
+          ('Electronics','Vijay Sales','Apple iPhone 16','82,690','https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/p/P261219/261223|https://www.vijaysales.com/product/P261219/261223|https://www.vijaysales.com/p/261223'),
+          ('Home','Pepperfry','Pepperfry home pick','749','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/product/2167111.html|https://www.pepperfry.com/product-2167111.html'),
+          ('Home','Pepperfry','Pepperfry home pick','1,129','https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/product/2095908.html|https://www.pepperfry.com/product-2095908.html'),
+          ('Home','Pepperfry','Pepperfry home pick','1,399','https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/product/1939142.html|https://www.pepperfry.com/product-1939142.html'),
+          ('Beauty','Nykaa','Nykaa serum','569','https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/p/15022069|https://www.nykaa.com/product/p/15022069'),
+          ('Beauty','Nykaa','Nykaa serum','664','https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/p/15022070|https://www.nykaa.com/product/p/15022070'),
+          ('Beauty','Nykaa','Nykaa serum','600','https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/p/1019986|https://www.nykaa.com/product/p/1019986'),
           ]
           out = '<section id="guides"><h2>Buying guides</h2><p>Featured product picks with prices. Prices and offers are set by each retailer and can change - please check the final details before ordering.</p>'
           for sec in ['Clothing','Electronics','Home','Beauty']:
               rows = [d for d in data if d[0]==sec]
               out += '<h3 style="font-size:28px;color:#40513b;margin:34px 0 16px">' + sec + ' - ' + rows[0][1] + '</h3><div class="grid">'
-              for s,retailer,title,price,img,dest in rows:
-                  out += '<article class="card"><img src="' + img + '" alt="' + title + '" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px"><p class="tag">' + retailer + '</p><h3>' + title + '</h3><p style="font-size:24px;color:#40513b;margin:8px 0">&#8377;' + price + '</p><a class="btn" href="' + wrap(dest) + '" rel="sponsored nofollow">Check price</a></article>'
+              for s,retailer,title,price,img,cands in rows:
+                  dest,title,img = fetch(cands,title,img)
+                  out += '<article class="card"><img src="' + h.escape(img,quote=True) + '" alt="' + h.escape(title,quote=True) + '" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px"><p class="tag">' + retailer + '</p><h3>' + h.escape(title) + '</h3><p style="font-size:24px;color:#40513b;margin:8px 0">&#8377;' + price + '</p><a class="btn" href="' + wrap(dest) + '" rel="sponsored nofollow">Check price</a></article>'
               out += '</div>'
           out += '</section>'
-          new, n = re.subn(r'<section id="guides">.*?</section>', lambda m: out, html, count=1, flags=re.S)
-          assert n == 1
-          for bad in ['Myabi','Brillare','Tupperware','Jaypore']:
-              assert bad not in new, bad
+          new,n = re.subn(r'<section id="guides">.*?</section>', lambda m: out, page, count=1, flags=re.S)
+          assert n==1 and new.count('linksredirect.com')==12
           assert 'cuelinks-verification' in new and 'Affiliate disclosure' in new
-          assert new.count('linksredirect.com') == 12
           open('index.html','w').write(new)
-          print('12 product cards written')
+          print('exact product cards written')
           PY
-          grep -c 'linksredirect.com' index.html
           grep -n 'cuelinks-verification' index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git diff --cached --quiet || git commit -m "Replace brand cards with 12 product cards"
+          git diff --cached --quiet || git commit -m "Use exact product affiliate links"
           git push
