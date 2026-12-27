@@ -1,0 +1,31 @@
+name: Update affiliate brand links
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace buying guide cards with brand cards
+        run: |
+          python3 - <<'PY'
+          import re
+          html = open('index.html').read()
+          assert 'cuelinks-verification' in html
+          cards = '<section id="guides"><h2>Buying guides</h2><p>Shop our featured brands through the affiliate links below. Prices and offers are set by each retailer - please check the final details before ordering.</p><div class="grid"><article class="card"><p class="tag">Featured brand</p><h3>Myabi</h3><p>Explore the latest Myabi collection and current offers on the official store.</p><a class="btn" href="https://linksredirect.com/?cid=345718&source=linkkit&url=https%3A%2F%2Fthemyabi.com%2F" rel="sponsored nofollow">Check price</a></article><article class="card"><p class="tag">Wellness</p><h3>Brillare</h3><p>Natural, clean beauty and personal care for hair and skin - browse bestsellers and offers.</p><a class="btn" href="https://linksredirect.com/?cid=345718&source=linkkit&url=https%3A%2F%2Fbrillare.com%2F" rel="sponsored nofollow">Check price</a></article><article class="card"><p class="tag">Home and kitchen</p><h3>Tupperware</h3><p>Trusted kitchen storage, lunch and home essentials built to last - see the latest range.</p><a class="btn" href="https://linksredirect.com/?cid=345718&source=linkkit&url=https%3A%2F%2Fshoptupperware.in%2F" rel="sponsored nofollow">Check price</a></article><article class="card"><p class="tag">Home decor and gifting</p><h3>Jaypore</h3><p>Handcrafted Indian textiles, decor and gifts with artisan detail - explore new arrivals.</p><a class="btn" href="https://linksredirect.com/?cid=345718&source=linkkit&url=https%3A%2F%2Fwww.jaypore.com%2F" rel="sponsored nofollow">Check price</a></article></div></section>'
+          new, n = re.subn(r'<section id="guides">.*?</section>', cards, html, count=1, flags=re.S)
+          assert n == 1, n
+          assert 'cuelinks-verification' in new
+          assert new.count('linksredirect.com') == 4
+          open('index.html', 'w').write(new)
+          print('updated cards')
+          PY
+          grep -c 'linksredirect.com' index.html
+          grep -n 'cuelinks-verification' index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Add Cuelinks brand affiliate links"
+          git push
