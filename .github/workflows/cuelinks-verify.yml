@@ -1,0 +1,19 @@
+name: Add Cuelinks verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert Cuelinks verification meta tag into index head
+        run: |
+          grep -q 'cuelinks-site-verification' index.html || sed -i 's|</head>|<meta name="cuelinks-site-verification" content="VERIFY-CL-WFVEBXEZ">\n</head>|' index.html
+          grep -n 'cuelinks-site-verification' index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Add Cuelinks verification meta tag"
+          git push
