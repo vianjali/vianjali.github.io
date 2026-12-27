@@ -1,4 +1,4 @@
-name: Update affiliate brand links
+name: Update affiliate product cards
 on:
   workflow_dispatch:
 permissions:
@@ -8,24 +8,49 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Replace buying guide cards with brand cards
+      - name: Replace brand cards with product cards
         run: |
           python3 - <<'PY'
-          import re
+          import re, urllib.parse
           html = open('index.html').read()
-          assert 'cuelinks-verification' in html
-          cards = '<section id="guides"><h2>Buying guides</h2><p>Shop our featured brands through the affiliate links below. Prices and offers are set by each retailer - please check the final details before ordering.</p><div class="grid"><article class="card"><p class="tag">Featured brand</p><h3>Myabi</h3><p>Explore the latest Myabi collection and current offers on the official store.</p><a class="btn" href="https://linksredirect.com/?cid=345718&source=linkkit&url=https%3A%2F%2Fthemyabi.com%2F" rel="sponsored nofollow">Check price</a></article><article class="card"><p class="tag">Wellness</p><h3>Brillare</h3><p>Natural, clean beauty and personal care for hair and skin - browse bestsellers and offers.</p><a class="btn" href="https://linksredirect.com/?cid=345718&source=linkkit&url=https%3A%2F%2Fbrillare.com%2F" rel="sponsored nofollow">Check price</a></article><article class="card"><p class="tag">Home and kitchen</p><h3>Tupperware</h3><p>Trusted kitchen storage, lunch and home essentials built to last - see the latest range.</p><a class="btn" href="https://linksredirect.com/?cid=345718&source=linkkit&url=https%3A%2F%2Fshoptupperware.in%2F" rel="sponsored nofollow">Check price</a></article><article class="card"><p class="tag">Home decor and gifting</p><h3>Jaypore</h3><p>Handcrafted Indian textiles, decor and gifts with artisan detail - explore new arrivals.</p><a class="btn" href="https://linksredirect.com/?cid=345718&source=linkkit&url=https%3A%2F%2Fwww.jaypore.com%2F" rel="sponsored nofollow">Check price</a></article></div></section>'
-          new, n = re.subn(r'<section id="guides">.*?</section>', cards, html, count=1, flags=re.S)
-          assert n == 1, n
-          assert 'cuelinks-verification' in new
-          assert new.count('linksredirect.com') == 4
-          open('index.html', 'w').write(new)
-          print('updated cards')
+          assert 'cuelinks-verification' in html and 'Affiliate disclosure' in html
+          def wrap(u):
+              return 'https://linksredirect.com/?cid=345718&source=linkkit&url=' + urllib.parse.quote(u, safe='')
+          data = [
+          ('Clothing','Ajio','Everyday kurta','700','https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/search/?text=kurta'),
+          ('Clothing','Ajio','Festive kurta','1,080','https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/search/?text=festive+kurta'),
+          ('Clothing','Ajio','Printed kurta','899','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80','https://www.ajio.com/search/?text=printed+kurta'),
+          ('Electronics','Vijay Sales','iPhone 17','1,15,490','https://images.unsplash.com/photo-1592750475338-74cb14b21085?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/search?q=iPhone+17'),
+          ('Electronics','Vijay Sales','iPhone 17 pick','92,490','https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/search?q=iPhone+17'),
+          ('Electronics','Vijay Sales','iPhone 16','82,690','https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=800&q=80','https://www.vijaysales.com/search?q=iPhone+16'),
+          ('Home','Pepperfry','Decor accent','749','https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/site_product/search?q=home+decor'),
+          ('Home','Pepperfry','Soft furnishing pick','1,129','https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/site_product/search?q=cushion'),
+          ('Home','Pepperfry','Home styling pick','1,399','https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80','https://www.pepperfry.com/site_product/search?q=lamp'),
+          ('Beauty','Nykaa','Vitamin C serum','569','https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/search/result/?q=vitamin+c+serum'),
+          ('Beauty','Nykaa','Hyaluronic serum','664','https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/search/result/?q=hyaluronic+serum'),
+          ('Beauty','Nykaa','Niacinamide serum','600','https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80','https://www.nykaa.com/search/result/?q=niacinamide+serum'),
+          ]
+          out = '<section id="guides"><h2>Buying guides</h2><p>Featured product picks with prices. Prices and offers are set by each retailer and can change - please check the final details before ordering.</p>'
+          for sec in ['Clothing','Electronics','Home','Beauty']:
+              rows = [d for d in data if d[0]==sec]
+              out += '<h3 style="font-size:28px;color:#40513b;margin:34px 0 16px">' + sec + ' - ' + rows[0][1] + '</h3><div class="grid">'
+              for s,retailer,title,price,img,dest in rows:
+                  out += '<article class="card"><img src="' + img + '" alt="' + title + '" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:12px"><p class="tag">' + retailer + '</p><h3>' + title + '</h3><p style="font-size:24px;color:#40513b;margin:8px 0">&#8377;' + price + '</p><a class="btn" href="' + wrap(dest) + '" rel="sponsored nofollow">Check price</a></article>'
+              out += '</div>'
+          out += '</section>'
+          new, n = re.subn(r'<section id="guides">.*?</section>', lambda m: out, html, count=1, flags=re.S)
+          assert n == 1
+          for bad in ['Myabi','Brillare','Tupperware','Jaypore']:
+              assert bad not in new, bad
+          assert 'cuelinks-verification' in new and 'Affiliate disclosure' in new
+          assert new.count('linksredirect.com') == 12
+          open('index.html','w').write(new)
+          print('12 product cards written')
           PY
           grep -c 'linksredirect.com' index.html
           grep -n 'cuelinks-verification' index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git diff --cached --quiet || git commit -m "Add Cuelinks brand affiliate links"
+          git diff --cached --quiet || git commit -m "Replace brand cards with 12 product cards"
           git push
